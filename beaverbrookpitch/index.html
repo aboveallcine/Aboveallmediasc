@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beaver Brook, Seen From Above</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://aboveallmediasc.com/beaverbrookpitch/">
+<meta name="description" content="A proposal for Beaver Brook Golf &amp; Country Club from Above All Media: a three-hole digital course pilot, player cards and the SkyCaddy members' app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beaver Brook, Seen From Above">
+<meta property="og:description" content="A proposal for Beaver Brook Golf &amp; Country Club from Above All Media.">
+<meta property="og:url" content="https://aboveallmediasc.com/beaverbrookpitch/">
+<meta property="og:image" content="https://aboveallmediasc.com/beaverbrookpitch/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a board proposal with a studio's finish. Warm, exact, never salesy.
+   IDEA: Beaver Brook's own yardage book, flown by drone: every section is a page of the course guide.
+   PICTURE: a live 3D flyover of holes 7, 1 and 4 built from the club's own hole guide, the oak tree on top.
+   COLOUR and TYPE: East Tennessee pine at night (#0b1510), oak greens, Above All gold #d6b26a; Cormorant Garamond, Manrope, JetBrains Mono for data.
+   LAYOUT: hero, board letter, audit, pilot, menu with live quote, SkyCaddy app, approval. One dark world by design (Above All house style). */
+:root{--ink:#0a130e;--deck:#0f1b14;--deck2:#15241b;--line:rgba(214,178,106,.18);--line2:rgba(214,178,106,.4);--gold:#d6b26a;--gold-l:#f1dca6;--gold-d:#9c7c3e;--fg:#efeadc;--mut:#a7ad9f;--dim:#6f786b;--ok:#9fd8a8;--bad:#ef7d68;--warn:#e8b25b;--turf:#7fc48f;
+--fd:"Cormorant Garamond",Georgia,serif;--fb:"Manrope",system-ui,-apple-system,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--gold-l)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(18px,4vw)}
+h1,h2,h3{font-family:var(--fd);font-weight:500;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}h2 em,h1 em{font-style:italic;color:var(--gold-l)}
+h3{font-size:25px}
+p{margin:0}
+.k{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lede{color:var(--mut);max-width:64ch;font-size:17px}
+section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.head{display:grid;gap:14px;margin-bottom:clamp(30px,5vw,54px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-l);text-decoration:none;font-weight:700;font-size:14px;background:transparent;min-height:44px}
+.btn.g{background:var(--gold);color:#1a150a}
+.btn:hover{transform:translateY(-1px)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(10,19,14,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.bar .lg{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:var(--fg)}
+.bar .lg img{height:40px;width:auto}.bar .x{color:var(--dim);font-size:13px}
+.bar nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;padding:8px 0}
+.bar nav a:hover{color:var(--gold-l)}
+/* hero */
+.hero{position:relative;height:min(100svh,940px);min-height:640px;overflow:hidden;background:linear-gradient(#486f8f,#a9c4d2 55%,#2c3d2a)}
+#hero3d,#herov{position:absolute;inset:0;width:100%;height:100%}#herov{object-fit:cover;opacity:0;transition:opacity 1.2s;filter:saturate(1.05)}#herov.on{opacity:1}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,19,14,.86) 0%,rgba(10,19,14,.55) 38%,rgba(10,19,14,0) 64%),linear-gradient(0deg,var(--ink) 0%,rgba(10,19,14,0) 32%);pointer-events:none}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,84px)}
+.hero .oak{width:clamp(120px,13vw,170px);margin-bottom:18px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.5))}
+.hero h1{font-size:clamp(46px,7.4vw,98px);line-height:.95;max-width:12ch}
+.hero .sub{color:var(--fg);opacity:.86;max-width:52ch;margin-top:18px;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.prep{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;background:rgba(10,19,14,.6);font-size:13px;color:var(--gold-l);margin-bottom:20px;width:max-content;max-width:100%}
+.hud{position:absolute;right:max(18px,4vw);top:96px;width:250px;border:1px solid var(--line2);border-radius:14px;background:rgba(10,19,14,.62);backdrop-filter:blur(8px);padding:14px 16px;font-family:var(--fm);font-size:12px;color:var(--mut)}
+.hud b{display:block;font-family:var(--fd);font-size:30px;color:var(--fg);font-weight:500;line-height:1.05;margin:2px 0 6px}
+.hud .r{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.hud .r span:last-child{color:var(--gold-l)}
+.rec{display:inline-flex;align-items:center;gap:6px;color:var(--bad)}.rec i{width:7px;height:7px;border-radius:50%;background:var(--bad);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+.strip{border-block:1px solid var(--line);background:var(--deck)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.strip div{padding:22px 16px;border-left:1px solid var(--line)}.strip div:first-child{border-left:0}
+.strip strong{display:block;font-family:var(--fd);font-size:34px;font-weight:500;color:var(--gold-l);line-height:1}
+.strip span{font-size:13px;color:var(--mut)}
+/* letter */
+.letter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:start}
+.letter .body p{margin-bottom:14px;color:#d8d4c6;font-size:17px}
+.letter .body p.dear{font-family:var(--fd);font-size:28px;color:var(--fg)}
+.decision{border:1px solid var(--gold);border-radius:18px;padding:26px;background:linear-gradient(160deg,rgba(214,178,106,.12),rgba(214,178,106,.02))}
+.decision h3{font-size:30px;margin:8px 0 10px}
+.decision .amt{font-family:var(--fd);font-size:64px;color:var(--gold-l);line-height:1}
+.decision ul{margin:14px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+/* audit */
+.grade{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.grade .g{font-family:var(--fd);font-size:92px;line-height:.9;color:var(--gold-l);border:1px solid var(--line2);border-radius:18px;padding:6px 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ac{position:relative;text-align:left;border:1px solid var(--line);background:var(--deck);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start;transition:border-color .2s,transform .2s}
+.ac:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ac .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ac .gr{font-family:var(--fd);font-size:34px;line-height:1;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:rgba(239,125,104,.12);color:var(--bad)}
+.ac .gr.b{background:rgba(232,178,91,.12);color:var(--warn)}.ac .gr.a{background:rgba(159,216,168,.12);color:var(--ok)}
+.ac h3{font-size:24px}
+.ac p{font-size:14px;color:var(--mut)}
+.ac .fix{display:none;border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--fg)}
+.ac .fix b{color:var(--gold-l)}
+.ac[aria-expanded=true] .fix{display:block}
+.ac .more{font-size:12px;color:var(--gold)}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.ev figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--deck)}
+.ev figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
+.holes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:14px}
+.ht{aspect-ratio:1;border-radius:10px;position:relative;overflow:hidden;border:1px solid var(--line);background:#1a2219 center/cover}
+.ht span{position:absolute;left:6px;top:4px;font-family:var(--fd);font-size:20px;text-shadow:0 1px 6px #000}
+.ht.x{background:repeating-linear-gradient(45deg,#2a1a17 0 8px,#22140f 8px 16px);border-color:rgba(239,125,104,.5)}
+.ht.x::after{content:"Broken image";position:absolute;bottom:6px;left:6px;right:6px;font-size:11px;color:var(--bad);line-height:1.1}
+.ht.s::after{content:"Snow photo";position:absolute;bottom:6px;left:6px;font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mut)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 6s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:13px}
+.g1{grid-column:span 4;grid-row:span 2}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2}.g4{grid-column:span 2}.g5{grid-column:span 2}
+/* pilot */
+.pilot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.viewer{position:relative;border:1px solid var(--line2);border-radius:18px;overflow:hidden;min-height:460px;background:linear-gradient(#5d8fb5,#a9c4d2 60%,#2c3d2a)}
+#pilot3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.viewer .tabs{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.viewer .tabs button{border:1px solid var(--line2);background:rgba(10,19,14,.75);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;min-height:40px}
+.viewer .tabs button[aria-pressed=true]{background:var(--gold);color:#1a150a}
+.viewer .hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:#fff;opacity:.8;text-shadow:0 1px 4px #000}
+.hinfo{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--deck);display:grid;gap:12px;align-content:start}
+.hinfo .yd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center;font-size:12px;color:var(--mut)}
+.hinfo .yd b{display:block;font-size:18px;color:var(--fg);font-variant-numeric:tabular-nums}
+.quote{font-family:var(--fd);font-style:italic;font-size:19px;color:#ddd6c4;border-left:2px solid var(--gold);padding-left:14px}
+.del{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.del div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--deck)}
+.del ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.proof{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:22px}
+.proof video{width:100%;border-radius:16px;border:1px solid var(--line2);background:#000;aspect-ratio:16/9}
+.phone{width:100%;max-width:290px;aspect-ratio:9/19;border-radius:38px;border:8px solid #1d241f;background:#0b120d;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5);margin:auto}
+.phone video{width:100%;height:100%;object-fit:cover}
+.mock{padding:16px 14px;display:grid;gap:10px;font-size:12px;height:100%;align-content:start;background:linear-gradient(#0f1b14,#0a130e)}
+.mock img.lg{height:46px;margin:6px auto 0}
+.mock .vid{aspect-ratio:16/10;border-radius:10px;background:center/cover;position:relative}
+.mock .vid::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;text-shadow:0 2px 8px #000}
+.mock .tour{background:var(--gold);color:#1a150a;text-align:center;border-radius:999px;padding:10px;font-weight:800;font-size:13px}
+.mock .qr{display:flex;gap:10px;align-items:center;color:var(--mut)}
+/* pixel */
+.pix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.evl{display:grid;gap:8px}
+.evl button{display:grid;grid-template-columns:1fr auto;text-align:left;border:1px solid var(--line);background:var(--deck);border-radius:12px;padding:12px 14px;gap:2px 10px;min-height:44px}
+.evl button small{color:var(--mut);font-size:13px;grid-column:1}
+.evl button span.t{grid-row:span 2;align-self:center;font-family:var(--fm);font-size:11px;color:var(--gold)}
+.evl button[aria-pressed=true]{border-color:var(--gold);background:rgba(214,178,106,.1)}
+.evp{border:1px solid var(--line2);border-radius:16px;padding:22px;background:var(--deck2);display:grid;gap:12px;align-content:start}
+.code{font-family:var(--fm);font-size:12.5px;background:#08100b;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;color:#cfe3c9;white-space:pre}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.steps div{border-top:1px solid var(--line2);padding-top:12px}
+.steps p{color:var(--mut);font-size:14px;margin-top:6px}
+.steps h3{font-size:22px}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.road div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--deck);position:relative}
+.road div::before{content:attr(data-n);font-family:var(--fd);font-size:40px;color:var(--gold-d);line-height:1;display:block}
+.road p{font-size:14px;color:var(--mut);margin-top:8px}
+/* menu */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1400px}
+.tier{border:1px solid var(--line);border-radius:18px;background:var(--deck);padding:0;text-align:left;overflow:hidden;transform-style:preserve-3d;transition:transform .25s,border-color .2s}
+.tier[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 20px 50px rgba(0,0,0,.35)}
+.tier .im{height:130px;background:center/cover}
+.tier .bd{padding:18px;display:grid;gap:8px}
+.tier .pr{font-family:var(--fd);font-size:40px;color:var(--gold-l);line-height:1}.tier .pr small{font-family:var(--fb);font-size:13px;color:var(--mut);margin-left:6px}
+.tier ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.tier .pk{font-size:13px;font-weight:700;color:var(--gold)}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;margin-top:34px;align-items:start}
+.grp h3{font-size:24px;margin:6px 0 10px;display:flex;gap:10px;align-items:baseline}
+.grp h3 span{font-family:var(--fm);font-size:11px;color:var(--gold)}
+.items{display:grid;gap:8px;margin-bottom:22px}
+.it{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--deck);border-radius:12px;padding:12px 14px;min-height:44px}
+.it .bx{width:20px;height:20px;border:1.5px solid var(--gold-d);border-radius:6px}
+.it[aria-pressed=true]{border-color:var(--gold);background:rgba(214,178,106,.08)}
+.it[aria-pressed=true] .bx{background:var(--gold);box-shadow:inset 0 0 0 3px var(--deck)}
+.it small{display:block;color:var(--mut);font-size:13px}
+.it .am{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:700}.it .am i{display:block;font-style:normal;font-weight:500;font-size:11px;color:var(--mut)}
+.it.lock{cursor:default;border-style:dashed}
+.tag{font-family:var(--fm);font-size:10px;color:#1a150a;background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.con{position:sticky;top:80px;border:1px solid var(--gold);border-radius:18px;background:var(--deck2);padding:20px;display:grid;gap:12px}
+.con .ln{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;max-height:300px;overflow:auto}
+.con .ln span:nth-child(even){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.con .tt{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.con .big{font-family:var(--fd);font-size:34px;color:var(--gold-l);line-height:1}
+.con .tbd{border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--gold-l)}
+.con .note{font-size:12px;color:var(--mut)}
+/* skycaddy */
+.sky{background:radial-gradient(1200px 500px at 70% 0%,rgba(214,178,106,.10),transparent 60%),var(--ink)}
+.appframe{position:relative;border:1px solid var(--gold);border-radius:22px;overflow:hidden;height:min(78vh,760px);min-height:520px;background:#0b1510;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.appframe iframe{width:100%;height:100%;border:0;display:block}
+.applinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.feat div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--deck)}
+.feat h3{font-size:23px;margin-bottom:6px}.feat p{font-size:14px;color:var(--mut)}
+.caddie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px;align-items:start}
+.cl{counter-reset:c;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cl li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cl li::before{content:counter(c);font-family:var(--fd);font-size:30px;color:var(--gold);line-height:1}
+.cl b{display:block}.cl span{color:var(--mut);font-size:14px}
+.calc{border:1px solid var(--line2);border-radius:18px;padding:22px;background:var(--deck2);display:grid;gap:12px}
+.calc .sl{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.calc input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+.calc output{text-align:right;font-variant-numeric:tabular-nums}
+.calc .res{display:flex;gap:18px;align-items:flex-end;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.calc .res .big{font-family:var(--fd);font-size:58px;line-height:.9;color:var(--gold-l)}
+.calc table{width:100%;font-size:13px;border-collapse:collapse}.calc td{padding:3px 0;border-bottom:1px solid rgba(214,178,106,.1)}.calc td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.price{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px dashed var(--gold);border-radius:16px;padding:18px 22px;margin-top:26px}
+.price .big{font-family:var(--fd);font-size:44px;color:var(--gold-l);line-height:1}
+.build{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.build div{border-top:2px solid var(--gold-d);padding-top:10px;font-size:14px;color:var(--mut)}.build b{display:block;color:var(--fg);font-size:15px}
+/* approval */
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.inv div{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--deck)}
+.inv .big{font-family:var(--fd);font-size:46px;color:var(--gold-l);line-height:1;margin:6px 0}
+.inv p{color:var(--mut);font-size:14px}
+.motion{margin-top:22px;border:1px solid var(--gold);border-radius:18px;padding:26px;background:linear-gradient(160deg,rgba(214,178,106,.12),rgba(214,178,106,.02));font-family:var(--fd);font-size:clamp(22px,2.6vw,30px);line-height:1.25}
+.review{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.review div{border-top:1px solid var(--line2);padding-top:12px}.review p{font-size:14px;color:var(--mut);margin-top:6px}
+.close{text-align:center;background:linear-gradient(rgba(10,19,14,.55),var(--ink)),url(img/clubhouse-view.jpg) center/cover}
+.close .oak{width:150px;margin:0 auto 18px}
+.close .ct{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.close .ct span{font-family:var(--fm);font-size:13px;color:var(--gold-l)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:13px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.small{font-size:12px;color:var(--dim)}
+@media(max-width:980px){.letter,.pilot,.pix,.builder,.caddie,.proof{grid-template-columns:minmax(0,1fr)}.con{position:static}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers,.feat,.del,.inv,.review,.steps,.ev{grid-template-columns:minmax(0,1fr)}.build{grid-template-columns:repeat(2,minmax(0,1fr))}.hud{display:none}.bar nav{display:none}}
+@media(max-width:600px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.holes{grid-template-columns:repeat(6,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.g1,.g2,.g3,.g4,.g5{grid-column:span 2;grid-row:span 1}.g1{grid-row:span 2}.road{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:44px}.viewer{min-height:380px}.appframe{height:84svh}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.rec i{animation:none}html{scroll-behavior:auto}}
+
+.pc figure{margin:0}
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;perspective:1400px}
+.pc button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px var(--line2);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.pc button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.pc img{display:block;width:100%;height:auto}
+.pc figcaption{margin-top:12px;font-size:13px;color:var(--mut)}.pc figcaption b{color:var(--gold-l);font-family:var(--fd);font-size:20px;font-weight:500;display:block}
+.std{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:30px}
+.std div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02)}
+.std b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}.std span{font-size:13.5px;color:var(--mut)}
+.std i{font-style:normal;font-family:var(--fm);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:inline-block;margin-top:8px;padding:3px 8px;border-radius:999px}
+.std i.no{color:#ef9b85;border:1px solid rgba(239,125,104,.4)}.std i.pt{color:#e8c070;border:1px solid rgba(232,178,91,.4)}.std i.yes{color:#9fd8a8;border:1px solid rgba(159,216,168,.4)}
+.bench{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.bench span{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--gold-l)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(92vw,760px)}dialog.lb::backdrop{background:rgba(4,8,6,.86)}
+dialog.lb img{width:100%;height:auto;max-height:92vh;object-fit:contain;display:block;border-radius:8px}
+dialog.lb button{position:absolute;top:8px;right:8px;background:rgba(10,19,14,.85);border:1px solid var(--gold);color:var(--gold-l);border-radius:999px;width:44px;height:44px;font-size:20px}
+@media(max-width:820px){.pc{grid-template-columns:1fr}}
+.films{margin-top:44px}.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.fg figure{margin:0}.fg video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#0a130e;border:1px solid var(--line2);display:block}
+.fg figcaption{font-size:13px;color:var(--mut);margin-top:8px}.fg figcaption b{display:block;color:var(--gold-l);font-family:var(--fd);font-size:19px;font-weight:500}
+@media(max-width:820px){.fg{grid-template-columns:1fr}}
+
+/* r3: hero loop, course scene, benchmark, plan, range menu */
+#heroloop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scn{position:absolute;right:max(18px,4vw);top:96px;display:flex;gap:8px;align-items:center;font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);background:rgba(10,19,14,.55);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;backdrop-filter:blur(6px)}
+.hero .scn i{width:8px;height:8px;border-radius:50%;background:#e0533d;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero .dots{display:flex;gap:6px;margin-top:22px}.hero .dots span{height:3px;width:46px;border-radius:2px;background:rgba(239,234,220,.22);overflow:hidden}.hero .dots span b{display:block;height:100%;width:0;background:var(--gold)}
+.scene2{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden;background:linear-gradient(#486f8f,#a9c4d2 55%,#2c3d2a)}
+.scene2 .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,19,14,.8) 0%,rgba(10,19,14,.35) 40%,rgba(10,19,14,0) 62%),linear-gradient(0deg,var(--ink) 0%,rgba(10,19,14,0) 30%),linear-gradient(180deg,var(--ink) 0%,rgba(10,19,14,0) 14%);pointer-events:none}
+.scene2 .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,84px)}
+.scene2 h2{font-size:clamp(40px,6vw,80px);max-width:14ch}
+.scene2 .sub{max-width:54ch;margin-top:14px;color:var(--fg);opacity:.86}
+.scene2 .tabs2{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}.scene2 .tabs2 button{border:1px solid var(--line2);background:rgba(10,19,14,.55);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;min-height:40px}.scene2 .tabs2 button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.bench{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bc{border:1px solid var(--line);border-radius:16px;background:var(--deck);padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.bc .rk{display:flex;gap:6px;flex-wrap:wrap}.bc .rk span{font-family:var(--fm);font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;color:var(--gold-l)}
+.bc h3{font-size:24px}.bc .th{font-size:13px;color:var(--gold);font-weight:700}.bc p{font-size:14px;color:var(--mut);margin:0}
+.bc .sell{border-top:1px solid var(--line);padding-top:8px;color:var(--fg)}.bc .sell b{color:var(--gold-l)}
+.bc.us{border-color:var(--gold);background:linear-gradient(160deg,#1c2b1f,#0f1b14)}
+.bfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.bfil button{border:1px solid var(--line2);background:transparent;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:40px}.bfil button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.pat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:40px}
+.pat div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--deck2)}.pat b{display:block;font-family:var(--fd);font-size:21px;font-weight:500;line-height:1.1;margin-bottom:6px}.pat small{display:block;font-size:12.5px;color:var(--mut)}.pat em{display:block;font-style:normal;font-size:12.5px;color:var(--gold-l);margin-top:8px}
+.principle{margin-top:28px;border-left:3px solid var(--gold);padding:6px 0 6px 20px;font-family:var(--fd);font-size:clamp(24px,3vw,34px);line-height:1.2;max-width:34ch}
+.caveat{font-size:13px;color:var(--dim);margin-top:12px;max-width:80ch}
+.wf{display:grid;gap:12px}
+.wfi{border:1px solid var(--line);border-radius:16px;background:var(--deck);overflow:hidden}
+.wfi>button{width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;text-align:left;background:transparent;border:0;padding:18px 20px;min-height:44px}
+.wfi .n{font-family:var(--fd);font-size:42px;color:var(--gold-d);line-height:1}.wfi h3{font-size:26px}.wfi .s{font-size:14px;color:var(--mut)}.wfi .pl{font-family:var(--fm);font-size:12px;color:var(--gold)}
+.wfi ol{margin:0;padding:0 24px 22px 98px;display:none;gap:10px}.wfi[open] ol{display:grid}.wfi li{color:var(--mut);font-size:15px}.wfi li b{color:var(--fg)}
+.wfi .mk{font-size:12px;color:var(--dim);padding:0 24px 18px 98px;display:none}.wfi[open] .mk{display:block}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:44px;border-top:2px solid var(--gold-d)}
+.tl div{padding:18px 14px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--ink)}
+.tl b{display:block;font-family:var(--fm);font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}.tl h4{font-family:var(--fd);font-size:22px;font-weight:500;margin:6px 0}.tl p{font-size:13.5px;color:var(--mut);margin:0}.tl small{display:block;font-size:12px;color:var(--dim);margin-top:6px}
+.room{margin-top:40px;border:1px solid var(--line2);border-radius:18px;padding:22px 24px;background:var(--deck2);font-family:var(--fd);font-size:24px;line-height:1.3}
+.prods{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}.prods button{border:1px solid var(--line2);background:var(--deck);border-radius:12px;padding:8px 12px;font-size:13px;text-align:left;min-height:44px}.prods button b{color:var(--gold);font-family:var(--fm);margin-right:6px}.prods button[aria-pressed=true]{border-color:var(--gold);background:#22301f}
+@media(max-width:1100px){.pat{grid-template-columns:repeat(2,minmax(0,1fr))}.bench{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.bench,.tl{grid-template-columns:minmax(0,1fr)}.tl{border-top:0;border-left:2px solid var(--gold-d);padding-left:16px}.tl div{padding:0 0 18px}.tl div::before{left:-24px;top:4px}.wfi ol,.wfi .mk{padding-left:24px}.wfi>button{grid-template-columns:44px 1fr}.wfi .pl{display:none}.hero .scn{top:76px;left:18px;right:18px;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.hero .oak{display:none}}
+
+.ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:10px;counter-reset:s}
+.lst{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:16px 14px;background:var(--deck);color:inherit;text-decoration:none;position:relative;transition:transform .25s,border-color .25s}
+.lst:hover{transform:translateY(-4px);border-color:var(--gold)}
+.lst .n{font-family:var(--fd);font-size:40px;line-height:1;color:var(--gold-d)}
+.lst h3{font-size:20px;margin:8px 0 6px}
+.lst p{font-size:13.5px;color:var(--mut);flex:1}
+.lst i{font-style:normal;font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+.lst.on{border-color:var(--gold-d);background:linear-gradient(180deg,rgba(214,178,106,.10),var(--deck))}
+.lst.on i,.lst.on .n{color:var(--gold-l)}
+.lst:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:20px;z-index:1}
+.morebest{margin-top:56px;border:1px solid var(--line);border-radius:18px;padding:0 22px;background:var(--deck)}
+.morebest summary{cursor:pointer;padding:18px 0;font-family:var(--fd);font-size:24px;color:var(--gold-l);list-style:none}
+.morebest summary::before{content:"+ "}.morebest[open] summary::before{content:"− "}
+.morebest[open]{padding-bottom:24px}
+.yes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--gold-d)}
+.yes div{padding:18px 16px 0 0;position:relative}
+.yes div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.yes b{display:block;font-family:var(--fm);font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.yes h3{font-size:24px;margin:6px 0}.yes p{font-size:14px;color:var(--mut)}
+.why{margin-top:34px;border-left:3px solid var(--gold);padding:6px 0 6px 20px}
+.why p{font-family:var(--fd);font-size:clamp(20px,2.4vw,26px);line-height:1.3;margin-top:8px;max-width:60ch}
+@media(max-width:1100px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}.lst::after{display:none}}
+@media(max-width:700px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yes{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--gold-d);padding-left:16px}.yes div{padding:0 0 18px}.yes div::before{left:-24px;top:4px}}
+
+.bps{display:grid;gap:10px;margin-top:8px}
+.bp{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--deck)}
+.bp .bn{font-family:var(--fd);font-size:34px;line-height:1;color:var(--gold-d)}
+.bp h3{font-size:22px}.bp small{display:block;font-family:var(--fm);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:4px 0 6px}
+.bp p{font-size:14px;color:var(--mut)}
+.bf{border-left:2px solid var(--gold-d);padding-left:16px}.bf i{font-style:normal;font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-l)}.bf p{color:var(--fg);margin-top:4px}
+.std12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.std12 span{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.std12 b{font-family:var(--fd);font-size:22px;color:var(--gold-d);line-height:1}.std12 i{font-style:normal;font-family:var(--fm);font-size:11px;color:var(--gold-l);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.bp{grid-template-columns:40px minmax(0,1fr)}.bf{grid-column:2}.std12{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.final{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--gold-d);border-radius:22px;overflow:hidden;background:var(--deck2);color:inherit;text-decoration:none;transition:transform .3s,border-color .3s}
+.final:hover{transform:translateY(-4px);border-color:var(--gold)}
+.fimg{min-height:340px;position:relative;background:#000}.fimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;background:rgba(10,19,14,.6);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-l);font-size:26px}
+.ftx{padding:34px 34px 36px}.ftx h2{margin:8px 0 12px}.ftx .btn{display:inline-block;margin-top:18px}
+@media(max-width:900px){.final{grid-template-columns:minmax(0,1fr)}.fimg{min-height:220px}}
+</style></head><body>
+<header class="bar"><div class="wrap">
+ <a class="lg" href="#top"><img src="img/logo-cream.png" alt="Beaver Brook Golf and Country Club"><span class="x">×</span><img src="m/logo.webp" alt="Above All Media" style="height:22px"></a>
+ <nav aria-label="Sections"><a href="#letter">Partnership</a><a href="#final">Finished product</a><a href="#best">The best</a><a href="#program">The program</a><a href="#pilot">Films</a><a href="#playercards">Cards</a><a href="#pixel">Tracking</a><a href="#skycaddy">SkyCaddy</a><a href="#grow">Growth</a><a href="#menu">Menu</a><a href="#audit">Why now</a><a href="#approve">Say yes</a></nav>
+</div></header>
+
+<section class="hero" id="top" style="padding:0">
+ <video id="heroloop" muted playsinline autoplay loop preload="auto" poster="films/hero-loop.jpg" aria-label="18-second showreel: three graded aerial views of Palmetto Dunes Hole 10, then a rough SkyCaddy concept draft of Beaver Brook Hole 7"><source src="films/hero-loop.mp4" type="video/mp4"></video>
+ <div class="veil"></div>
+ <div class="scn" aria-live="polite"><i></i><span id="scnT">Our work · Palmetto Dunes Hole 10 · tee to green at the Atlantic</span></div>
+ <div class="wrap">
+  <img class="oak" src="img/logo-cream.png" alt="Beaver Brook, established 1956">
+  <span class="prep">Beaver Brook × Above All Media · for the Board of Directors · December 2026</span>
+  <h1>Beaver Brook, <em>seen from above.</em></h1>
+  <p class="sub">Above is our finished work: Palmetto Dunes Hole 10 on Hilton Head. Every Beaver Brook hole can look like that. To show the idea, we also made a very rough concept draft of holes 1, 4 and 7 from public map data. It is not drone footage and nowhere near the final product.</p>
+  <div class="cta"><a class="btn g" href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener">Play the finished product</a><a class="btn" href="#program">See the full program</a></div>
+  <div class="dots" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+ </div>
+</section>
+<section class="scene2" id="course" style="padding:0">
+ <canvas id="hero3d" aria-label="3D flyover of Beaver Brook holes 1, 4 and 7"></canvas>
+ <video id="herov" class="on" muted playsinline preload="auto" poster="films/hole-1.jpg" aria-label="Rough rendered draft flyover of Beaver Brook Hole 1, the opener, then holes 4 and 7"></video>
+ <div class="veil"></div>
+ <div class="hud" aria-live="polite"><span class="rec"><i></i><span id="hudM">Rough draft · 3D model</span></span><b id="hudH">Hole 1</b><div id="hudN">Par 4 · the opener</div><div class="r"><span>Back tee</span><span id="hudY">427 yds</span></div><div class="r"><span>Plays like</span><span id="hudP">~412 yds</span></div><div class="r"><span>Men's handicap</span><span id="hudC">—</span></div></div>
+ <div class="wrap">
+  <span class="k">Rough concept draft · not the final product</span>
+  <h2>A first sketch of <em>Beaver Brook.</em></h2>
+  <p class="sub">A computer-rendered sketch of holes 1, 4 and 7, starting with the opener, made from public USGS aerial imagery and elevation with your hole guide. No drone has flown Beaver Brook yet. The real shoot replaces all of this with our own drone footage. <a href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener" style="color:var(--gold-l)">See the finished standard →</a></p>
+  <div class="tabs2" role="group" aria-label="Choose a hole"><button data-f="0" aria-pressed="true">Hole 1 · the opener</button><button data-f="1" aria-pressed="false">Hole 4 · over water</button><button data-f="2" aria-pressed="false">Hole 7 · par 3</button></div>
+ </div>
+</section>
+<div class="strip"><div class="wrap">
+ <div><strong>70 seasons</strong><span>since 1956. No hole flyovers yet.</span></div>
+ <div><strong>$3,690</strong><span>fixed-fee pilot, half at kickoff</span></div>
+ <div><strong>4–6 weeks</strong><span>from kickoff to launch</span></div>
+ <div><strong>1 finished example</strong><span>Play the Course: Sky Caddy Hole 10, on our website</span></div>
+</div></div>
+
+<main>
+<section id="letter"><div class="wrap letter">
+ <div class="body rv">
+  <span class="k">Our partnership</span>
+  <p class="dear" style="margin-top:14px">Dear Members of the Board,</p>
+  <p>Thank you to Charles McDowell for introducing me to Kevin Lewis, and to Kevin and Jennifer for the time with your events team. To show the idea, we put together a very rough concept draft of three of your holes from public USGS imagery and elevation. It's a sketch, not the product: no drone has flown Beaver Brook yet. The finished standard is Play the Course, our Sky Caddy Hole 10 at Palmetto Dunes, linked just below.</p>
+  <p>What follows is the complete program, in the order we'd build it together. Each step uses what the one before it made, so nothing is wasted and nothing is rebuilt. The board approves only the first step today: a fixed $3,690 pilot, judged on 30 days of real numbers.</p>
+  <p style="color:var(--gold-l)">Chandler Pirie, Above All Media</p>
+ </div>
+ <aside class="decision rv">
+  <span class="k">Today's decision</span>
+  <div class="amt" style="margin-top:12px">$3,690</div><span class="small" style="color:var(--gold-l)">Price held through January 31, 2027</span>
+  <h3>Step 1: the three-hole pilot</h3>
+  <ul><li>Holes 1, 4 and 7, filmed tee to green in 4K</li><li>Mobile course preview with a Request a Membership Tour button and QR code</li><li>Three player cards and full tracking in the club's own accounts</li><li>30-day review of visits, video views and booked tours</li></ul>
+  <a class="btn g" href="#approve" style="margin-top:16px;display:inline-block">Approve the pilot</a>
+ </aside>
+</div></section>
+
+<section id="final" style="padding-top:0"><div class="wrap">
+ <div class="final rv">
+  <div class="fimg"><video src="/skycaddy/media/flyover_v5.mp4" poster="m/flyover.jpg" controls playsinline preload="metadata" aria-label="Sky Caddy Hole 10 drone flythrough, Palmetto Dunes, Hilton Head"></video></div>
+  <div class="ftx"><span class="k">The finished product · live on our website</span>
+   <h2>Play the Course: <em>Sky Caddy Hole 10.</em></h2>
+   <p class="lede">This is what Beaver Brook gets. Our real drone footage of Hole 10 at Palmetto Dunes on Hilton Head, color graded and built into a living 3D hole you can play: pick a club, read the wind, take the shot. The Beaver Brook drafts on this page are rough sketches; this is the standard every hole is built to.</p>
+   <a class="btn g" href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener">Play the Course →</a></div>
+ </div>
+</div></section>
+
+<section id="best"><div class="wrap">
+ <div class="head rv"><span class="k">What the best are doing</span><h2>The world's best courses, <em>and how we get you there.</em></h2>
+  <p class="lede">We studied the 17 courses in GOLF Magazine's top 12 for the U.S. (2026–27) and the world (2025–26), from Pine Valley and Augusta National to St Andrews and Royal Dornoch. Rankings judge the golf, not the marketing, but online the leaders share the same seven habits. Here they are, with the step that brings each one to Beaver Brook.</p></div>
+ <div class="bps rv"><div class="bp"><span class="bn">01</span><div><h3>Make the next step obvious</h3><small>St Andrews · Royal County Down</small><p>A clear enquiry path for every visitor, answered by a named person.</p></div><div class="bf"><i>Step 02 + 06</i><p>A Request a Tour button on every hole page and every screen of the site.</p></div></div><div class="bp"><span class="bn">02</span><div><h3>Show the course before the visit</h3><small>Pebble Beach · Oakmont · Royal Dornoch</small><p>Hole-by-hole strategy, flyovers and a scorecard anyone can open.</p></div><div class="bf"><i>Step 01 + 03</i><p>4K films of every hole and a yardage-book player card for each.</p></div></div><div class="bp"><span class="bn">03</span><div><h3>Prepare the guest for arrival</h3><small>Oakmont · Merion · Muirfield · LACC</small><p>A guest guide and a strokesaver the player has before the first tee.</p></div><div class="bf"><i>Step 02</i><p>The mobile course preview, with a QR on the first tee and in the pro shop.</p></div></div><div class="bp"><span class="bn">04</span><div><h3>Give members their own course</h3><small>National Golf Links · Fishers Island</small><p>Member tools that make routine things effortless.</p></div><div class="bf"><i>Step 05</i><p>SkyCaddy: the club's own 3D course, GPS caddie and scoring, not a third-party app.</p></div></div><div class="bp"><span class="bn">05</span><div><h3>Keep the content fresh</h3><small>Royal Dornoch · Pebble Beach</small><p>Seasonal imagery and news, so there's a reason to come back.</p></div><div class="bf"><i>Step 06</i><p>A seasonal filming rhythm on the Facebook and Instagram the club already runs.</p></div></div><div class="bp"><span class="bn">06</span><div><h3>Make events an occasion</h3><small>The Masters · USGA</small><p>An event hub, live coverage and a recap that lives on.</p></div><div class="bf"><i>Step 06</i><p>Tournament and ballroom media with Jennifer's events team.</p></div></div><div class="bp"><span class="bn">07</span><div><h3>Measure, then invest</h3><small>Every club with a booking or enquiry path</small><p>One authoritative destination for each job, so every link can be counted.</p></div><div class="bf"><i>Step 04 → 07</i><p>Tracking first; ads only once it shows which posts turn into tours.</p></div></div></div>
+ <div class="head rv" style="margin:52px 0 0"><span class="k">The world-class standard</span><h3 style="font-size:30px">Twelve things every top course shows its members. <em style="font-style:italic;color:var(--gold-l)">The program delivers all twelve.</em></h3></div>
+ <div class="std12 rv"><span><b>1</b>A name and story for every hole<i>Step 03</i></span><span><b>2</b>A yardage-book card per hole<i>Step 03</i></span><span><b>3</b>A green map with the breaks<i>Step 03 + 05</i></span><span><b>4</b>One house style of hole art<i>Step 03</i></span><span><b>5</b>An aerial flyover of every hole<i>Step 01</i></span><span><b>6</b>A signature-hole hero image<i>Step 01</i></span><span><b>7</b>A course map and routing<i>Step 03</i></span><span><b>8</b>A matching printed yardage book<i>Step 03</i></span><span><b>9</b>One brand mark everywhere<i>Step 06</i></span><span><b>10</b>The history told well<i>Step 06</i></span><span><b>11</b>A fast mobile site with a way in<i>Step 02 + 06</i></span><span><b>12</b>The club owns its digital course<i>Step 05</i></span></div>
+ <div class="principle rv">The best clubs publish one authoritative destination for each job. That's the system on the next screen.</div>
+ <p class="caveat">Benchmark observed December 4, 2026, from public club, resort, USGA and Masters pages. Member-only screens, budgets and results weren't visible and aren't claimed, and no habit here shows that marketing caused a ranking.</p>
+</div></section>
+
+<section id="program"><div class="wrap">
+ <div class="head rv"><span class="k">How we get you on top · seven steps</span><h2>One system, <em>built in order.</em></h2>
+  <p class="lede">This is what a top-tier club's media looks like in 2027. The footage becomes the films, the films become the cards and the app, the tracking proves what works, and only then does the club spend on ads. Steps 1 to 4 are the pilot. Tap any step to see it.</p></div>
+ <div class="ladder rv"><a class="lst on" href="#pilot"><span class="n">01</span><h3>Capture</h3><p>4K drone films of every hole, starting with 1, 4 and 7. The raw footage every other step is built from.</p><i>Pilot</i></a><a class="lst on" href="#pilot"><span class="n">02</span><h3>Course preview</h3><p>One mobile page per hole with the film, the playing notes, a Request a Tour button and a tee-box QR code.</p><i>Pilot</i></a><a class="lst on" href="#playercards"><span class="n">03</span><h3>Player cards</h3><p>Yardage-book art for each hole, drawn from the drone survey in Step 1. The look of the world's top courses.</p><i>Pilot · 3 holes</i></a><a class="lst on" href="#pixel"><span class="n">04</span><h3>Tracking</h3><p>Analytics, Meta Pixel and tag manager in the club's own accounts, so every view, scan and tour request is counted.</p><i>Pilot</i></a><a class="lst" href="#skycaddy"><span class="n">05</span><h3>SkyCaddy</h3><p>The members' own 3D course app: practice at home, GPS caddie and live scoring on the course. Built on the Step 1 survey.</p><i>After review</i></a><a class="lst" href="#grow"><span class="n">06</span><h3>Website and monthly media</h3><p>Membership and event paths that convert, plus seasonal films on the channels the club already runs.</p><i>After review</i></a><a class="lst" href="#grow"><span class="n">07</span><h3>Paid promotion</h3><p>Small, separately approved campaigns, only after Step 4 proves which posts turn into tours.</p><i>After review</i></a></div>
+ <p class="lede rv" style="margin-top:18px">Where steps 01 and 05 end up: <a href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener" style="color:var(--gold-l)">Play the Course, our finished Sky Caddy Hole 10 →</a></p>
+</div></section>
+
+<section id="pilot" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">Steps 01 + 02 · capture and course preview · in the pilot</span><h2>Holes 1, 4 and 7. <em>The first real shoot.</em></h2><p class="lede">One production session, three holes that each tell a different story: the opening view, the 12-pace green over water, and the par 3 the members call the hardest on the course. Drag to orbit. This viewer is a rough concept draft built from public USGS imagery and elevation; the drone shoot replaces it with real footage and inch-level detail.</p></div>
+ <div class="pilot rv">
+  <div class="viewer"><canvas id="pilot3d" aria-label="3D model of the selected pilot hole"></canvas>
+   <div class="tabs" role="group" aria-label="Pilot holes"><button data-h="0" aria-pressed="true">Hole 1</button><button data-h="3" aria-pressed="false">Hole 4</button><button data-h="6" aria-pressed="false">Hole 7</button></div>
+   <span class="hint">Drag to orbit</span></div>
+  <div class="hinfo" id="hinfo"></div>
+ </div>
+ <div class="del rv">
+  <div><h3>Production</h3><ul><li>One on-site capture session</li><li>Three 4K horizontal tee-to-green videos</li><li>Three captioned vertical edits for Reels</li><li>Web-ready files and three poster stills</li></ul></div>
+  <div><h3>Course preview</h3><ul><li>One mobile-first page for all three holes</li><li>Club-approved tips from golf staff</li><li>Shareable QR code for the pro shop and tee signs</li><li>Request a Membership Tour action, event tracking</li><li>Three yardage-book player cards, finished from the drone survey</li></ul></div>
+  <div><h3>Handoff and review</h3><ul><li>One consolidated revision round</li><li>Final file delivery and a short staff handoff</li><li>30-day review: views, clicks, inquiries, tours</li><li>If Clubessential access isn't available, an approved standalone page</li></ul></div>
+ </div>
+<div class="films rv"><span class="k">Rough concept draft · computer-rendered · not drone footage</span><h3 style="font-family:var(--fd);font-size:34px;font-weight:500;margin:6px 0 4px">A rough sketch of the three pilot holes.</h3><p class="small" style="max-width:760px">Rendered fly-throughs of a 3D model made from public USGS aerial imagery and elevation. These are not drone footage and are nowhere near the final product. The real shoot replaces them with our own footage, to the standard of <a href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener" style="color:var(--gold-l)">Play the Course</a>.</p>
+ <div class="fg">
+  <figure><video src="films/hole-1-1080-clean.mp4" poster="films/hole-1.jpg" controls muted playsinline preload="none"></video><figcaption><b>Hole 1 · The Opening View</b>Par 4 · 427 yds · 94 ft down · <a href="films/hole-1-4k-clean.mp4" target="_blank" rel="noopener">Larger render</a></figcaption></figure>
+  <figure><video src="films/hole-4-1080-clean.mp4" poster="films/hole-4.jpg" controls muted playsinline preload="none"></video><figcaption><b>Hole 4 · Twelve Paces Wide</b>Par 3 · 148 yds · 15 ft down · <a href="films/hole-4-4k-clean.mp4" target="_blank" rel="noopener">Larger render</a></figcaption></figure>
+  <figure><video src="films/hole-7-1080-clean.mp4" poster="films/hole-7.jpg" controls muted playsinline preload="none"></video><figcaption><b>Hole 7 · The One the Members Fear</b>Par 3 · 178 yds · 54 ft up · <a href="films/hole-7-4k-clean.mp4" target="_blank" rel="noopener">Larger render</a></figcaption></figure>
+ </div></div>
+ <div class="proof rv">
+  <div><video src="/skycaddy/media/flyover_v5.mp4" poster="m/flyover.jpg" controls muted playsinline preload="none"></video><p class="small" style="margin-top:8px">The finished standard: our real tee-to-green drone flyover of Hole 10 at Palmetto Dunes, Hilton Head. Press play, or <a href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener" style="color:var(--gold-l)">play the course</a>.</p></div>
+  <div class="phone" aria-label="Mock-up of the mobile course preview"><div class="mock">
+   <img class="lg" src="img/logo-cream.png" alt="">
+   <div style="text-align:center;font-family:var(--fd);font-size:20px">Course Preview</div>
+   <div class="vid" style="background-image:url(img/course-hero.jpg)"></div>
+   <div><b>Hole 1 · Par 4 · 427</b><br><span style="color:var(--mut)">Breathtaking from the tee. Trees right to 150, creek left for long hitters.</span></div>
+   <div class="vid" style="background-image:url(img/green-fall.jpg);aspect-ratio:16/7"></div>
+   <div class="tour">Request a Membership Tour</div>
+   <div class="qr"><svg width="44" height="44" viewBox="0 0 7 7" aria-hidden="true"><path fill="#d6b26a" d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM1 1v1h1V1zM5 1v1h1V1zM1 5v1h1V5zM4 4h1v1H4zM6 4h1v3H6zM4 6h1v1H4zM5 5h1v1H5z"/></svg><span>Scan at the pro shop or the first tee</span></div>
+  </div></div>
+ </div>
+</div></section>
+
+<section id="playercards" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">Step 03 · player cards · three in the pilot</span><h2>Three holes, drawn like <em>golf's great course artists.</em></h2><p class="lede">Three of golf's most celebrated course artists set the bar: Linda Hartough's luminous oil paintings for the U.S. Open, the Open Championship and Augusta National; Lee Wybranski's bright watercolor posters and hand-painted hole-by-hole course guides for the USGA and the R&amp;A; and Chandler Withington's hand-drawn colored-pencil course maps. Below are rough concept drafts of Holes 1, 4 and 7, one in the spirit of each, drawn on public aerial data with a real yardage-book layout. The finished cards are drawn from our drone survey. Click a card to open it.</p></div>
+ <div class="pc rv">
+  <figure><button data-src="cards/hole-1.jpg" style="--ry:8deg" aria-label="Open the Hole 1 player card"><img src="cards/hole-1.jpg" alt="Hole 1 player card, realist oil edition in the spirit of Linda Hartough: sunlit top-down painting with carries to 150, 200 and 250, yardages for five tees, green map and notes" loading="lazy" width="1200" height="1730"></button><figcaption><b>Hole 1 · Realist oil</b>In the spirit of Linda Hartough: low golden light across the real relief. The opening view drops 94 feet to the green.</figcaption></figure>
+  <figure><button data-src="cards/hole-4.jpg" aria-label="Open the Hole 4 player card"><img src="cards/hole-4.jpg" alt="Hole 4 player card in championship watercolor, in the spirit of Lee Wybranski: bright washes over the real hole, with yardages, green map and notes" loading="lazy" width="1200" height="1730"></button><figcaption><b>Hole 4 · Championship watercolor</b>In the spirit of Lee Wybranski: bright washes on white paper, like a championship poster. Twelve paces wide, back to front.</figcaption></figure>
+  <figure><button data-src="cards/hole-7.jpg" style="--ry:-8deg" aria-label="Open the Hole 7 player card"><img src="cards/hole-7.jpg" alt="Hole 7 player card in hand-drawn colored pencil, in the spirit of Chandler Withington: hatched strokes on cream stock over the real hole, with yardages, green map and notes" loading="lazy" width="1200" height="1730"></button><figcaption><b>Hole 7 · Hand-drawn colored pencil</b>In the spirit of Chandler Withington: every stroke by hand on cream stock. The signature hole, 54 feet up to an elevated green.</figcaption></figure>
+ </div>
+ <p class="small" style="margin-top:14px">Concept art on public-domain USGS imagery and elevation; hole routing © OpenStreetMap contributors. The finished set uses our drone survey. Hole names are drafts for the board. The editions are our own work inspired by these artists' styles; they are not by, or endorsed by, the artists. A commissioned original is possible as a separate project.</p>
+ <div class="decision rv" style="margin-top:34px"><span class="k">How it's priced</span><p style="margin:8px 0 0;color:var(--fg)">The three finished cards are part of the $3,690 pilot. The full 18-hole player-card set, course map and printed yardage book are quoted after the pilot review, alongside SkyCaddy.</p></div>
+</div></section>
+<dialog class="lb" id="lb"><img alt="" id="lbi"><button type="button" aria-label="Close" id="lbx">×</button></dialog>
+<section id="pixel" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">Step 04 · tracking · in the pilot</span><h2>Every view and every tour, <em>counted.</em></h2><p class="lede">Before anything is published, the pilot installs tracking in the club's own accounts, so the board sees exactly which hole, post and QR code turned into a tour. Pick something a visitor does to see what fires.</p></div>
+ <div class="pix rv"><div class="evl" id="evl"></div><div class="evp" id="evp" aria-live="polite"></div></div>
+ <div class="steps rv">
+  <div><h3>Ownership first</h3><p>Google Analytics 4, Tag Manager, Meta Business and the ad accounts are created in Beaver Brook's name. The club keeps the data whatever happens.</p></div>
+  <div><h3>Pixel plus Conversions API</h3><p>Meta Pixel in the browser and server-side events with matching IDs, so a tour request counts once, even with ad blockers.</p></div>
+  <div><h3>Clubessential first</h3><p>We confirm what Clubessential allows in the page head. If it can't host tags, the course preview runs as an approved standalone page with its own tracking.</p></div>
+  <div><h3>Consent and privacy</h3><p>A cookie notice and a privacy line on the form. Member lists are never uploaded without the board's approval, and then only hashed.</p></div>
+  <div><h3>Tracked links and QR</h3><p>Every Instagram post, Facebook post, email and tee-sign QR gets its own link, so the review shows which one sent the tour.</p></div>
+  <div><h3>One-page review</h3><p>At 30 days: visits, video starts and completion, tour clicks, inquiries and booked tours, on one page the board can read in two minutes.</p></div>
+ </div>
+</div></section>
+
+<section id="skycaddy" class="sky"><div class="wrap">
+ <div class="head rv"><span class="k">Step 05 · SkyCaddy · the members' app</span><h2>Play the hole tonight. <em>Caddie it tomorrow.</em></h2><p class="lede">SkyCaddy puts all 18 Beaver Brook holes in 3D on every member's phone. Practice the course at home and save the score. On the course it follows you by GPS, reads the wind and the hill, and tells you the club, the swing and the line, like a tour caddie would. This rough demo uses draft versions of the three pilot holes, built from public data, so treat it as a sketch. For the finished standard, play Hole 10 on our website.</p></div>
+ <div class="appframe rv"><iframe src="skycaddy.html#hole-7" title="SkyCaddy demo for Beaver Brook" loading="lazy" allow="fullscreen"></iframe></div>
+ <div class="applinks"><a class="btn g" href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener">Play the finished Hole 10</a><a class="btn" href="skycaddy.html" target="_blank" rel="noopener">Open the rough draft</a><span class="small">Demo: Holes 1, 4 and 7 on USGS aerial imagery and elevation; the full app adds all 18 from the drone survey. Members, leaderboard and conditions are samples.</span></div>
+ <div class="feat rv">
+  <div><h3>All 18 holes in 3D</h3><p>Every tee, fairway, bunker, creek, pond and elevated green, flown and modeled from a drone survey. Members walk the hole before they play it.</p></div>
+  <div><h3>A member account each</h3><p>Sign in with a member number. Profile, handicap, usual tees, saved rounds and stats follow the member to any phone.</p></div>
+  <div><h3>Your bag, your numbers</h3><p>Members enter what they really carry with each of 14 clubs. Every recommendation and every practice shot uses those distances.</p></div>
+  <div><h3>AI plays-like yardage</h3><p>Wind, elevation, temperature, lie and Knoxville's altitude turn the laser number into the number that matters, shown line by line.</p></div>
+  <div><h3>Practice rounds at home</h3><p>Play Beaver Brook from the couch with your own bag and dispersion. Scores, putts, fairways and greens are saved to the member's history.</p></div>
+  <div><h3>Live GPS and live scoring</h3><p>On the course, SkyCaddy tracks the member's position, logs each shot's club and distance, counts the strokes and posts to a live club leaderboard.</p></div>
+ </div>
+ <div class="caddie">
+  <div class="rv"><span class="k">What a tour caddie does before every shot</span><h3 style="font-size:34px;margin:10px 0 18px">SkyCaddy does all eight.</h3>
+   <ol class="cl">
+    <li><div><b>Exact number</b><span>Front, center, back and the flag, from GPS to the surveyed pin.</span></div></li>
+    <li><div><b>Plays-like</b><span>Adds wind, elevation, temperature, lie and altitude, and shows each adjustment.</span></div></li>
+    <li><div><b>Club and swing</b><span>Picks the club from the member's own bag and the effort: full, 94% smooth, three-quarter, pitch or chip.</span></div></li>
+    <li><div><b>The line</b><span>Aim point shifted for crosswind and away from trouble: "4 yards left of the flag."</span></div></li>
+    <li><div><b>The miss</b><span>Names the side that's dead and the side that's safe: out of bounds right on 7, the pond right on 4.</span></div></li>
+    <li><div><b>The odds</b><span>Simulates 60 swings with the member's handicap and shows fairway, green, sand, water and OB chances.</span></div></li>
+    <li><div><b>Course management</b><span>Lay-up or go: "leave driver in the bag on 6," "185 to the corner on 13," expected score for each option.</span></div></li>
+    <li><div><b>Green reading</b><span>Distance in feet, uphill or down, the break in inches and the pace: "die it at the hole."</span></div></li>
+   </ol></div>
+  <div class="calc rv"><span class="k">Try the caddie's math · Hole 7</span>
+   <p class="small" style="color:var(--mut)">178 on the card, to a green 45 feet above the tee. Move the conditions.</p>
+   <div class="sl"><label for="cW">Wind into</label><input id="cW" type="range" min="-20" max="20" value="8"><output id="cWo">8 mph</output></div>
+   <div class="sl"><label for="cT">Temperature</label><input id="cT" type="range" min="30" max="100" value="52"><output id="cTo">52°F</output></div>
+   <div class="sl"><label for="cL">Lie</label><select id="cL" style="background:#0a130e;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px"><option value="tee">Tee</option><option value="rough">Rough</option></select><span></span></div>
+   <div class="res"><div><span class="small">Plays like</span><div class="big" id="cPL">0</div></div><div><span class="small">Caddie says</span><div id="cClub" style="font-family:var(--fd);font-size:30px;line-height:1.1"></div><div class="small" id="cEff"></div></div></div>
+   <table id="cTab"></table>
+   <p class="small">Mid-handicap sample bag. Members set their own distances in the app.</p>
+  </div>
+ </div>
+ <div class="price rv"><div><span class="k">SkyCaddy investment</span><div class="big">To be determined</div></div><p class="lede" style="flex:1 1 320px">SkyCaddy comes with the full partnership package. Its price is set with the board after the pilot review, once the club decides who needs access, which features matter first and who maintains it.</p></div>
+</div></section>
+
+<section id="grow" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">Steps 06 + 07 · growth, once the numbers are in</span><h2>Then it compounds. <em>One approval at a time.</em></h2><p class="lede">After the 30-day review, the board picks what comes next. Each phase has its own scope and approval, and each one reuses what the pilot already built.</p></div>
+ <div class="road rv">
+  <div data-n="I"><h3>The 18-hole guide</h3><p>Film the remaining 15 holes. Tee selection, playing notes, scorecard reference and quick access by hole, without making visitors create an account.</p></div>
+  <div data-n="II"><h3>A website that converts</h3><p>Dedicated membership and private-event inquiry paths. Golf, tennis, pickleball, the pool and dining shown to families. Ballroom imagery with Jennifer's events team.</p></div>
+  <div data-n="III"><h3>A recurring media program</h3><p>Seasonal capture: course conditions, member traditions, juniors and swim team, event setups. Short videos on the club's existing Facebook and Instagram.</p></div>
+  <div data-n="IV"><h3>SkyCaddy for members</h3><p>The 3D course, member accounts, live GPS caddie and scoring in a Beaver Brook app. Defined with staff first: who needs access and who maintains it.</p></div>
+  <div data-n="V"><h3>Paid promotion</h3><p>Once inquiries are captured and attributed, small, separately approved campaigns for tours and event leads, judged on booked appointments.</p></div>
+ </div>
+ <div class="head rv" style="margin:60px 0 0"><span class="k">The first 90 days</span><h3 style="font-size:34px">From yes to <em style="font-style:italic;color:var(--gold-l)">a decision brief.</em></h3></div>
+ <div class="tl rv" id="tl"></div>
+</div></section>
+
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">The investment · Beaver Brook menu</span><h2>Every step, <em>on one menu.</em></h2><p class="lede">The $3,690 pilot is fixed and already in the quote. Everything else is priced as a range until the club confirms scope. Ad spend is paid to Google and Meta directly.</p></div>
+ <span class="k">Start from a product</span><div class="prods" id="prods" role="group" aria-label="The 12 products"></div>
+ <div class="tiers rv" id="tiers"></div>
+ <div class="builder">
+  <div id="groups"></div>
+  <aside class="con" aria-live="polite">
+   <div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Live quote</span><img src="img/logo-gold.png" alt="" style="height:34px"></div>
+   <div class="ln" id="lines"></div>
+   <div class="tbd" id="tbd">SkyCaddy members' app: <b>to be determined</b>, quoted with the full package after the pilot review.</div>
+   <div class="tt"><div><span class="small">Monthly</span><div class="big" id="tMo">$0</div></div><div><span class="small">One-time</span><div class="big" id="tOne">$0</div></div></div>
+   <div class="note" id="tYr"></div>
+   <button class="btn g" id="copy" type="button">Copy this quote</button><div class="note" id="copied" role="status"></div>
+   <div class="note">Send it to Chandler: chandler@aboveallmediasc.com · (803) 920-5349</div>
+  </aside>
+ </div>
+</div></section>
+<section id="audit" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="k">Why now · the December 2026 media audit</span><h2>Why this can't wait <em>another season.</em></h2>
+  <div class="grade"><div class="g" aria-label="Overall grade C">C</div><p class="lede">Everything above answers something we found. The club is doing the work: Facebook is busy and every hole has written notes. But a golfer looking up Beaver Brook today finds broken photos, no video and no way to ask for a tour. Each card is fixed by a step above. Tap one to see the fix.</p></div></div>
+ <div class="cards" id="cards"></div>
+ <div class="head rv" style="margin:56px 0 0"><span class="k">The course guide, hole by hole</span><h3 style="font-size:32px">9 of 18 hole photos on bbgcc.com are broken.</h3>
+  <p class="lede">Holes 1, 5, 6, 7, 8, 9, 10, 11 and 17 point to a placeholder image service that no longer exists, and Hole 1 still shows the editor's note "Insert image or video here:". That includes two of the three pilot holes.</p></div>
+ <div class="holes rv" id="holes"></div>
+ <div class="legend"><span>Photo on the site</span><span style="color:var(--bad)">Broken or placeholder</span><span>Hole 16 shows a snow-covered fairway year-round</span></div>
+ <div class="ev rv">
+  <figure><img src="img/site-home.jpg" alt="bbgcc.com homepage, a fairway photo slider" loading="lazy"><figcaption>bbgcc.com on Clubessential. Good photos, no video, no analytics, no tour form.</figcaption></figure>
+  <figure><img src="img/ig-grid.jpg" alt="Instagram grid of event flyers" loading="lazy"><figcaption>Instagram @beaverbrookgcc: 671 followers. The grid is event flyers, not the course.</figcaption></figure>
+  <figure><img src="img/google.jpg" alt="Google search panel for Beaver Brook" loading="lazy"><figcaption>Google: 4.4 stars from 131 reviews, filed under Halls Crossroads, with "Own this business?" showing.</figcaption></figure>
+ </div>
+ <div class="head rv" style="margin:60px 0 0"><span class="k">What you already have</span><h3 style="font-size:32px">The views are there. <em style="font-style:italic;color:var(--gold-l)">Nobody's flying them yet.</em></h3><p class="lede">Beaver Brook's own photos: the clubhouse ridge, the striped fairway below the flag and the mountains on the horizon are exactly what a drone is built for.</p></div>
+ <div class="gal rv">
+  <figure class="g1"><img src="img/clubhouse-view.jpg" alt="View from the clubhouse down the striped fairway toward the mountains" loading="lazy"><figcaption>The clubhouse view. In 4K from 300 feet, this is the membership ad.</figcaption></figure>
+  <figure class="g2"><img src="img/flag.jpg" alt="American flag above the course" loading="lazy"><figcaption>The flag over the course</figcaption></figure>
+  <figure class="g3"><img src="img/first-tee.jpg" alt="Carts gathered at the first tee for an outing" loading="lazy"><figcaption>Outing day at the first tee</figcaption></figure>
+  <figure class="g4"><img src="img/course-hero.jpg" alt="Morning light across a fairway with mountains behind" loading="lazy"><figcaption>Morning on the front nine</figcaption></figure>
+  <figure class="g5"><img src="img/green-fall.jpg" alt="An elevated green in fall color" loading="lazy"><figcaption>Fall color behind a green</figcaption></figure>
+ </div>
+ <details class="morebest rv"><summary>The full study: all 17 courses, one by one</summary>
+ <div class="head rv"><span class="k">The benchmark</span><h2>The world's top courses, <em>studied one by one.</em></h2>
+  <p class="lede">We reviewed the 17 courses that make GOLF Magazine's top 12 in the U.S. (2026–27) and the world (2025–26). Rankings judge the golf, not the marketing, so this looks only at what each club visibly does online, as of December 4, 2026, and the one thing Beaver Brook can borrow from it.</p></div>
+ <div class="bfil rv" role="group" aria-label="Filter by what the club does well"><button data-g="all" aria-pressed="true">All 17</button><button data-g="content" aria-pressed="false">Course content</button><button data-g="guest" aria-pressed="false">Guest &amp; player guides</button><button data-g="member" aria-pressed="false">Member service</button><button data-g="event" aria-pressed="false">Events</button></div>
+ <div class="bench" id="bench"></div>
+ <div id="pat" hidden></div>
+ <p class="caveat">Sources: GOLF U.S. 2026–27 and World 2025–26 rankings; club, resort, USGA, Masters and association pages. Member-only screens, staffing, ad budgets and conversion data were not visible and are not claimed. No pattern here shows that marketing caused a ranking.</p>
+</details>
+</div></section>
+
+<section id="approve"><div class="wrap">
+ <div class="head rv"><span class="k">Today's decision</span><h2>One yes. <em>Three holes. Thirty days.</em></h2>
+  <p class="lede">The pilot is fixed-fee, the club owns everything it produces, and nothing beyond it is committed until the board sees the numbers.</p></div>
+ <div class="inv rv">
+  <div><span class="k">Pilot investment</span><div class="big">$3,690</div><p>Fixed fee. $1,845 at kickoff and $1,845 on approved delivery. Filming, editing, the pilot page, tracking setup, one revision round and the 30-day review included.</p></div>
+  <div><span class="k">Club use and control</span><div class="big">Yours</div><p>The club owns the finished media and may use it on its website, social channels, email and presentations. Publishing and analytics live in club-controlled accounts.</p></div>
+  <div><span class="k">Full package with SkyCaddy</span><div class="big">TBD</div><p>The remaining 15 holes, website work, monthly media, SkyCaddy, platform costs and ad spend each need their own scope and approval.</p></div>
+ </div>
+ <div class="yes rv">
+  <div><b>Today</b><h3>Say yes</h3><p>Email the motion below with one name as club lead. We send a one-page scope of work the same day.</p></div>
+  <div><b>This week</b><h3>Kickoff</h3><p>A short kickoff call, the $1,845 deposit, and tracking installed in the club's accounts so the baseline starts counting.</p></div>
+  <div><b>Weeks 2–3</b><h3>Capture</h3><p>Holes 1, 4 and 7 filmed on the best weather window, then edited and graded.</p></div>
+  <div><b>Weeks 4–6</b><h3>Launch</h3><p>Films, cards and the course preview go live, and the QR goes up on the first tee.</p></div>
+ </div>
+ <div class="why rv"><span class="k">Why today</span><p><b style="color:var(--gold-l)">The $3,690 pilot price is held for board approval through January 31, 2027.</b> Tracking has to run before launch for the 30-day review to show what changed, so the sooner it starts, the sooner the board has its answer. A yes this month puts the films and the course preview live before spring membership season.</p></div>
+ <div class="motion rv"><span class="k" style="font-family:var(--fm)">Proposed board motion</span><p style="margin-top:10px">Authorize the $3,690 three-hole digital course pilot with Above All Media, subject to a written scope of work, and designate a club representative to coordinate the project and report back after the first 30 days live.</p></div>
+ <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn g" href="mailto:chandler@aboveallmediasc.com?subject=Beaver%20Brook%3A%20pilot%20approved&body=The%20Board%20authorizes%20the%20%243%2C690%20three-hole%20digital%20course%20pilot%20with%20Above%20All%20Media%2C%20subject%20to%20a%20written%20scope%20of%20work.%0A%0AClub%20representative%3A%20">Approve the pilot by email</a><a class="btn" href="tel:+18039205349">Questions first? (803) 920-5349</a></div>
+</div></section>
+
+<section class="close"><div class="wrap rv">
+ <img class="oak" src="img/logo-cream.png" alt="Beaver Brook">
+ <h2>Let's fly <em>the 7th first.</em></h2>
+ <p class="lede" style="margin:14px auto 0">The finished standard is already live on our website. One yes and Beaver Brook is next: on your website, your phones and your first tee.</p>
+ <div class="ct"><span>Chandler Pirie · Above All Media</span><span>chandler@aboveallmediasc.com</span><span>(803) 920-5349</span><span>aboveallmediasc.com</span></div>
+ <div class="cta" style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap"><a class="btn g" href="mailto:chandler@aboveallmediasc.com?subject=Beaver%20Brook%20pilot">Email Chandler</a><a class="btn" href="https://aboveallmediasc.com/skycaddy/" target="_blank" rel="noopener">Play the Course</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Prepared by Above All Media for Beaver Brook Golf &amp; Country Club, 6800 Beaver Brook Dr, Knoxville, TN. Club photos, logo and hole notes are Beaver Brook's own, from bbgcc.com, used here for this proposal. Audit observed December 4, 2026.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geo/geo.js"></script>
+<script src="geo/ctx.js"></script>
+<script src="js/course.js"></script>
+<script src="js/ultra.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero loop labels */
+(function(){const v=$('#heroloop');if(!v)return;if(reduce){v.removeAttribute('autoplay');v.pause()}
+ const S=[[0,'Our work · Palmetto Dunes Hole 10 · tee to green at the Atlantic'],[4.5,'Our work · Palmetto Dunes Hole 10 · sunset over the green'],[8.8,'Our work · Palmetto Dunes Hole 10 · bird’s-eye, green to beach'],[13.1,'Rough concept draft · Beaver Brook Hole 7 · not the final product']];
+ const T=$('#scnT'),D=$$('.hero .dots b');let last=-1;
+ function tick(){const t=v.currentTime;let k=0;S.forEach((x,i)=>{if(t>=x[0])k=i});if(k!==last){T.textContent=S[k][1];last=k}D.forEach((d,i)=>{const a=S[i][0],b=i<3?S[i+1][0]:18;d.style.width=(i<k?100:i>k?0:Math.min(100,(t-a)/(b-a)*100))+'%'});requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+ new IntersectionObserver(e=>{e[0].isIntersecting?(!reduce&&v.play().catch(()=>{})):v.pause()}).observe(v);})();
+
+
+/* audit cards */
+const AUD=[
+ ['Website','C','Clubessential site with good photos and clear menus, but no video anywhere, a meta description that is only the club name, and no way to ask for a tour online.','<b>Fix:</b> hole films and a tour form on the Membership page; real titles and descriptions so Google can show what the club is.'],
+ ['Course guide','D','The best content on the site, all 18 holes written up, but 9 of 18 hole images are broken and Hole 1 shows "Insert image or video here:".','<b>Fix:</b> the pilot replaces holes 1, 4 and 7 with 4K flyovers first; Phase I finishes the other 15.'],
+ ['Tracking','F','No Google Analytics, no Tag Manager, no Meta Pixel on any page checked. The club can\'t see how many people view Membership or where they come from.','<b>Fix:</b> GA4, Tag Manager and Meta Pixel in club-owned accounts, with a tracked tour request as the main goal.'],
+ ['Membership path','D','Membership lists features and seven classes but has no form, no tour request and no prices or "starting at". Visitors have to find the phone number.','<b>Fix:</b> a "Request a Membership Tour" action on every page, routed to the membership staff the club names.'],
+ ['Events and ballroom','C','Cathedral ceilings and a mountain view described in words, one photo, and "contact our Main Office at ext. 111" for menus and pricing.','<b>Fix:</b> a ballroom film and photo set with Jennifer\'s team, plus a quote request form for weddings and outings.'],
+ ['Instagram','C','@beaverbrookgcc: 671 followers, 165 posts. The recent grid is designed flyers. No Reels of the course, nothing posted since late summer.','<b>Fix:</b> vertical hole flyovers and event recap reels; keep flyers as Stories so the grid sells the club.'],
+ ['Facebook','B','1.5K followers and active: trivia nights, ladies\' socials. The strongest channel the club has.','<b>Fix:</b> add video to the posts already working, and a tracked link to the tour page on each one.'],
+ ['Google profile','C','4.4 stars from 131 reviews. Listed as "Country club in Halls Crossroads," and the panel shows "Own this business?"','<b>Fix:</b> confirm who manages the profile, verify it, add hole and ballroom photos, and reply to reviews.'],
+ ['Brand marks','C','Three different marks: the oak tree on the website, a beaver with a flag on Instagram, and a sign photo on Facebook. The site logo file is 121 pixels wide.','<b>Fix:</b> the board picks one mark; we rebuild it sharp for screens and use it on every channel and video.'],
+ ['Video and YouTube','F','No YouTube or TikTok found, and no video on the website. Third-party apps like Hole19 and 18Birdies are where golfers see the course now.','<b>Fix:</b> the hole films, then SkyCaddy: a Beaver Brook app instead of someone else\'s.']];
+$('#cards').innerHTML=AUD.map((a,i)=>`<button class="ac rv" aria-expanded="false"><div class="top"><h3>${esc(a[0])}</h3><span class="gr ${a[1]<'C'?'a':a[1]==='C'?'b':''}">${a[1]}</span></div><p>${esc(a[2])}</p><div class="fix">${a[3]}</div><span class="more">Show the fix</span></button>`).join('');
+$$('.ac').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.querySelector('.more').textContent=o?'Show the fix':'Hide'}));
+const IMG={2:'h02',3:'h03',4:'h04',12:'h12',13:'h13',14:'h14',15:'h15',16:'h16',18:'h18'};
+$('#holes').innerHTML=Array.from({length:18},(_,i)=>{const n=i+1;return IMG[n]?`<div class="ht${n===16?' s':''}" style="background-image:url(img/${IMG[n]}.jpg)"><span>${n}</span></div>`:`<div class="ht x"><span>${n}</span></div>`}).join('');
+
+/* pixel events */
+const EV=[
+ ['Opens the course preview','PageView','GA4 page_view · Meta PageView','Counts every visit, by source: Instagram, Facebook, QR at the pro shop, Google.',"gtag('event','page_view');\nfbq('track','PageView');"],
+ ['Watches Hole 7 past halfway','Video 50%','GA4 video_progress','Shows which holes hold attention, and builds a "watched the course" audience.',"gtag('event','video_progress',{video_title:'Hole 7',percent:50});"],
+ ['Scans the QR on the first tee','QR visit','UTM source=qr, medium=tee_sign','Proves whether signs at the club bring members and guests to the guide.',"/course?utm_source=qr&utm_medium=tee_sign&utm_campaign=pilot"],
+ ['Requests a membership tour','Lead','GA4 generate_lead · Meta Lead + Conversions API','The number the board cares about. Sent to the membership contact the club names, counted once.',"gtag('event','generate_lead',{form:'membership_tour'});\nfbq('track','Lead',{},{eventID:'tour-1844'});"],
+ ['Asks about a wedding date','Event inquiry','GA4 generate_lead (events)','Gives Jennifer\'s team a tracked source for every ballroom inquiry.',"gtag('event','generate_lead',{form:'event_quote'});"],
+ ['Taps the phone number','Contact','GA4 click · Meta Contact','Phone calls count too, so nothing the website does goes unseen.',"gtag('event','click',{link_url:'tel:8656895178'});\nfbq('track','Contact');"]];
+$('#evl').innerHTML=EV.map((e,i)=>`<button aria-pressed="${i===3}" data-i="${i}"><b>${esc(e[0])}</b><span class="t">${esc(e[1])}</span><small>${esc(e[2])}</small></button>`).join('');
+function evShow(i){const e=EV[i];$('#evp').innerHTML=`<span class="k">When a visitor ${esc(e[0].toLowerCase())}</span><h3>${esc(e[1])}</h3><p style="color:var(--mut)">${esc(e[3])}</p><div class="code">${esc(e[4])}</div><p class="small">Fires into: ${esc(e[2])}</p>`;$$('#evl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))}
+$('#evl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)evShow(+b.dataset.i)});evShow(3);
+
+/* benchmark */
+const BENCH=[
+ ['Pine Valley','U.S. #1','World #1','content','Selective visibility','Third parties carry the story: Crump Cup results from the Golf Association of Philadelphia and an editorial drone tour of all 18 holes.','A club-approved 18-hole film library, with the club choosing what goes public, and a permanent results page and recap reel for the club championship.'],
+ ['Cypress Point','U.S. #2','World #2','event','Event-led visibility','The Walker Cup brought fast facts, ticket guidance and video coverage, plus long-form features.','For one invitational: a pre-event explainer, a capture list and a post-event highlights page.'],
+ ['Shinnecock Hills','U.S. #3','World #5','event','Guest essentials and event coverage','One club page for guest information, ratings and contact. The USGA produced all-hole flyovers and a fan guide.','Guest policies on one evergreen page, and one event with its own hub: schedule, course clips and results.'],
+ ['National Golf Links','U.S. #4','World #6','member','Member self-service','A calendar behind sign-in, and an app with event sign-ups, directory, statements and payments.','Calendar cleanup, RSVP setup and a one-page member quick start, on the system the club already uses.'],
+ ['Oakmont','U.S. #5','World #9','guest','Guest preparation and course storytelling','A guest page for arrival and conduct; a course tour with hole strategy and championship stories.','A public guest guide, and one playing tip or verified piece of history on every hole page.'],
+ ['Merion (East)','U.S. #6','','guest','Formal guest standards','An official guide to dress, devices and etiquette; Member Central gated; tee data published by the state association.','A phone-friendly arrival guide with a printable copy, and tee data reconciled before the scorecard is redesigned.'],
+ ['Sand Hills','U.S. #7','World #10','content','Identity through landscape','The land and the routing carry the brand, through the architect\'s portfolio and directory listings.','An editorial identity built on the land, the routing and staff insight, and clean directory listings with approved photos.'],
+ ['Augusta National','U.S. #8','World #8','event','Tournament publishing at scale','The Masters app: pairings, player pages, shot video, live feeds and highlights. Long and short stories on YouTube.','Scaled to one featured tournament: player and pairing views, a daily recap and a results archive.'],
+ ['Chicago Golf Club','U.S. #9','','event','Milestones and outside authority','PGA and USGA pages carry its history and championship hosting.','A dated club history, a championship archive and a fact sheet so partners and local press get it right.'],
+ ['Fishers Island','U.S. #10','','member','Member convenience behind the gate','An app with a member photo directory, statements and payments.','Measure which member tasks need fewer steps; onboarding and a portal refresh before anyone prices a custom app.'],
+ ['Los Angeles (North)','U.S. #11','','guest','Explicit privacy and guest rules','The guest guide says when photos are allowed and limits sharing images of members.','A photo approvals workflow, a guest policy for phones and set filming windows. Member stories only after approval.'],
+ ['Pebble Beach','U.S. #12','','content','Course content, booking and hospitality','Vivid hole strategy, a scorecard and live cameras, next to trip planning, an events calendar and a media gallery.','Separate routes for golf, membership and events, and one approved photo and video library reused everywhere, including Google.'],
+ ['St Andrews (Old)','','World #3','guest','One clear action for each visitor','Ballot guidance and a separate results page; a webcam, email signup and YouTube give reasons to come back.','The right action for each audience: request a tour, RSVP, call the pro shop, check course status. Rules beside the button.'],
+ ['Royal County Down','','World #4','content','Course tour and qualified enquiries','A championship tour, visitor information and a structured enquiry form.','A polished course tour with a short form, an acknowledgement and a named owner for every inquiry.'],
+ ['Royal Melbourne (West)','','World #7','member','Distinct journeys by audience','Hole detail and scorecards; visitors, tour operators and members each get their own route in.','A public website, a member hub and an event-partner page, each with its own permissions and action.'],
+ ['Muirfield','','World #11','guest','Useful instructions and player reference','Visitor-day guidance, structured hole pages and a strokesaver scorecard.','A player card and companion guide: tee, par, yardage and one concise playing instruction on every hole.'],
+ ['Royal Dornoch','','World #12','content','Seasonal media with direct demand','Hole strategy, scorecard, webcams, news and booking, with seasonal course imagery across its channels.','A seasonal filming rhythm, a club-news archive and a response procedure tied to real availability.']];
+const BG={content:'Course content',guest:'Guest & player guides',member:'Member service',event:'Events'};
+function benchShow(g){$('#bench').innerHTML=BENCH.filter(b=>g==='all'||b[3]===g).map(b=>`<article class="bc"><div class="rk">${b[1]?`<span>${b[1]}</span>`:''}${b[2]?`<span>${b[2]}</span>`:''}<span style="border-color:var(--line);color:var(--mut)">${BG[b[3]]}</span></div><h3>${esc(b[0])}</h3><div class="th">${esc(b[4])}</div><p>${esc(b[5])}</p><p class="sell"><b>For Beaver Brook:</b> ${esc(b[6])}</p></article>`).join('');$$('.bfil button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===g))}
+$('.bfil').addEventListener('click',e=>{const b=e.target.closest('button');if(b)benchShow(b.dataset.g)});benchShow('all');
+const PAT=[['Find the next step','St Andrews, Royal County Down','Audience-first website, membership and event forms'],['Prepare for arrival','Oakmont, Merion, Muirfield, LACC','Guest guide, arrival email, pro-shop QR'],['Understand the course','Pebble Beach, Oakmont, Dornoch','18-hole visual guide, scorecard, player cards'],['Return for fresh content','Royal Dornoch, Pebble Beach','Seasonal library and monthly media'],['Get routine tasks done','National Golf Links, Fishers Island','Member onboarding, calendar, staff training'],['Follow a signature event','The Masters, USGA','Event hub, coverage and results recap'],['Route different audiences','Royal Melbourne','Partner kit and permissions design']];
+$('#pat').innerHTML=PAT.map(p=>`<div><b>${p[0]}</b><small>${p[1]}</small><em>${p[2]}</em></div>`).join('');
+/* plan */
+const WF=[
+ ['Website, local discovery and leads','One page and one accountable owner for each visitor intent','After the pilot',[
+  ['Map audience tasks','Golf, Membership, Events & Outings, Amenities, Guest Information and Member Login easy to find. The page\'s main action above the fold on phones.'],
+  ['Inventory before rebuilding','Export pages, URLs and analytics. Map what stays in Clubessential and who controls the domain, forms and analytics. Plan redirects.'],
+  ['Create three routes','Membership → request a tour → acknowledgement → staff contact. Events → ask about a date → venue team. Golf → choose a hole → watch → tour inquiry.'],
+  ['Collect enough to act','Tour form: name, phone or email, interest, best time to call. Event form: date, flexibility, type, guest count. Optional fields marked optional.'],
+  ['One lead queue','Date, source, type, owner, status, next action. A monitored inbox, a one-business-day reply target and a backup owner.'],
+  ['Fix public discovery','Confirm Google profile access; approved hours, contact, logo and fresh photos. Reconcile directories. Link each profile to the right page.'],
+  ['Test and hand off','Phones and desktop, captions, keyboard access, form errors, routing, redirects and analytics. Run a real lead labelled TEST end to end.']],'Menu: discovery, membership page, events page, Google cleanup, guest guide'],
+ ['Film the course and build player cards','One approved hole record feeds five formats','Pilot: holes 1, 4, 7',[
+  ['Build the hole register','Number, approved name, par, tees and yardages, stroke index, hazards, the official playing note, media IDs, who approved it and when.'],
+  ['Scout and plan capture','Walk holes with golf and grounds staff: flight lines, staging, sun angle, pin, low-play windows. Tee view, route reveal, hazard view, green finish. A backup weather date.'],
+  ['Edit for play and promotion','A 25–45 s horizontal master, a web encode, a 12–20 s vertical, a poster still and captions. Every label and tip verified before export.'],
+  ['Build the hole screen','Hole, par and tee selector. Video behind a play button, the tip readable without it. Previous / next and back to the 18-hole index.'],
+  ['Deliver printed and digital cards','Scorecard with approved rating, slope, par and stroke index; a tee-side QR that opens the right hole; optional event player cards.'],
+  ['Keep one golf data record','The golf lead signs off before print and publish. Handicap posting stays with the club\'s approved service.']],'Menu: hole films, 15-hole production, 18-hole guide, QR scorecard, player cards'],
+ ['The calendar and member experience','A member finds the event, registers and sees the latest update','By need',[
+  ['Verify what the club already pays for','A walkthrough of tee times, events, payments, push and sign-in with a member test role, before quoting any upgrade.'],
+  ['One official calendar','An owner for golf, events, racquet, swim and dining. One event record: date, audience, capacity, registration window, price, contact, status.'],
+  ['Set visibility and roles','Public events public, member events behind sign-in, staff notes for staff. One final approver for cancellations.'],
+  ['Set the reminder sequence','Publish 14 days out, confirm instantly, remind two days before. Day-of changes: update the entry first, then alert, then brief the desk.'],
+  ['Make the member guide practical','Sign-in help, tee times, RSVP and cancellation, guests, dining, payments, getting help. A one-page quick start, tested with a new member.'],
+  ['Scope member cards as a service','Start with a platform assessment; staff can validate and revoke; a staffed fallback during any pilot.'],
+  ['Run a weekly check','Thursdays: review the next two weeks, cutoffs, duplicates, links and capacity. Track RSVPs, attendance and support requests.']],'Menu: calendar and RSVP, member guide, portal, member card discovery'],
+ ['Run a recurring media program','Turn the club calendar into a publishing rhythm','Monthly plan',[
+  ['Set durable categories','Course tips, staff expertise, member life, facilities, private events. Start with two public posts a week and a monthly recap.'],
+  ['Batch and label the shoot','A shot list from the next six weeks, horizontal and vertical. Consent, date and channel permissions logged beside every asset.'],
+  ['Cut with a reason to act','Subject in the first second, one useful detail, one action. A hole tip links to that hole; an event setup links to the venue inquiry.'],
+  ['Publish and respond','A 48-hour approval target, tested tracked links, assigned inbox coverage. Booking questions go to staff.'],
+  ['Review monthly','Compare topics by actions, saves, video completions and qualified inquiries. Recut strong footage; refresh seasonal imagery.']],'Example week: Mon Hole 7 carry video · Wed member agenda · Fri ballroom walkthrough · Sat member gallery'],
+ ['Signature events and partner media','The tournament model, scaled to one Beaver Brook event','One pilot event',[
+  ['3–4 weeks before','Pick the event, confirm the official source for pairings and scores, sponsor entitlements, filming windows and consent. Publish the event hub.'],
+  ['One week before','Collect team names and sponsor assets, publish the information pack, set the shot list, prepare player cards and pairing graphics.'],
+  ['Day before','Verify check-in, tee times, parking, weather and rules. One participant briefing linking to the updated event page.'],
+  ['Event day','Events lead runs logistics, the pro shop confirms pairings and results, Above All Media covers the agreed windows.'],
+  ['Within 24–72 hours','Verified results, a short recap, a photo selection, sponsor mentions and an archived event page with a summary.']],'Menu: tournament media, sponsor kit, player cards'],
+ ['Measure what the club can use','Reporting before advertising, and before expanding scope','Starts with the pilot',[
+  ['Instrument before launch','One link taxonomy (source=instagram, medium=organic_social, campaign=hole_7) and a placement label on every QR code.'],
+  ['Count the right things','Guide visits, QR landings, video completions, tour clicks, qualified inquiries, booked and attended tours, event walkthroughs.'],
+  ['Protect privacy','Log a submission only after confirmation; no personal details in analytics events.'],
+  ['Baseline and decision gate','30 days after launch against a comparable period, with weather, events and season noted. Thresholds agreed with staff.'],
+  ['Ads only once the lead path works','One objective, a dedicated landing page and a local audience. Inquiry quality reviewed weekly.']],'Menu: measurement setup, paid campaign management']];
+if($('#wf')){$('#wf').innerHTML=WF.map((w,i)=>`<div class="wfi rv"${i===1?' open':''}><button type="button" aria-expanded="${i===1}"><span class="n">0${i+1}</span><span><h3>${esc(w[0])}</h3><span class="s">${esc(w[1])} · ${w[3].length} steps</span></span><span class="pl">${esc(w[2])}</span></button><ol>${w[3].map(x=>`<li><b>${esc(x[0])}.</b> ${esc(x[1])}</li>`).join('')}</ol><div class="mk">${esc(w[4])}</div></div>`).join('');
+$('#wf').addEventListener('click',e=>{const b=e.target.closest('.wfi>button');if(!b)return;const d=b.parentElement;const o=d.hasAttribute('open');o?d.removeAttribute('open'):d.setAttribute('open','');b.setAttribute('aria-expanded',!o)});}
+const TL=[['Days 1–7','Kickoff','Platform walkthrough, filming access, approvals, tour lead routing, baseline report.','Club sponsor, golf, events, membership'],['Weeks 2–3','Capture holes 1, 4, 7','Three horizontal masters, three vertical cuts, poster stills; playing notes reviewed.','Kevin Lewis and golf approval'],['Weeks 4–6','Publish','Course preview and QR live. Playback, phones and tour routing checked; office trained on leads.','Site admin, membership lead'],['30 days live','Review','Watch behavior, QR placements, qualified leads, staff and member feedback, one decision brief.','Club sponsor, office, Above All Media'],['By day 90','Decide what\'s next','If approved: the other 15 holes, scorecard and member quick start, then web, events and member upgrades by need.','The board']];
+$('#tl').innerHTML=TL.map(t=>`<div><b>${t[0]}</b><h4>${t[1]}</h4><p>${t[2]}</p><small>${t[3]}</small></div>`).join('');
+/* menu */
+const TIERS=[
+ {id:'local',n:'Local care',p:[350,650],img:'img/first-tee.jpg',f:'Google profile and directories kept current, so the club is found and correct.',l:['Google Business Profile posts and photos','Hours, events and holiday updates','Review replies drafted for approval','Directory consistency checks']},
+ {id:'content',n:'Content production',p:[1500,2300],img:'img/clubhouse-view.jpg',f:'A monthly shoot and two public posts a week, cut with a reason to act.',l:['Monthly or seasonal shot list','2 public posts a week, Instagram + Facebook','Hole tips that link to the hole guide','Monthly performance review']},
+ {id:'managed',n:'Managed club media',p:[2700,4000],img:'img/course-hero.jpg',f:'The Royal Dornoch model: a seasonal rhythm, news archive and a team that responds.',l:['Everything in Content production','Inbox coverage and response routing','Member digest and monthly recap','Event content and seasonal library','Tracked links and monthly report'],rec:1}];
+const GROUPS=[
+ {t:'Phase 1 · the board pilot',c:'VOTE',i:[
+  {id:'pilot',n:'Three-hole pilot: holes 1, 4 and 7',d:'4K flyovers, 3 vertical cuts, stills, player cards, mobile preview, QR, tracking, 30-day review. Half at kickoff, half on delivery.',p:[3690,3690],lock:1}]},
+ {t:'Website, discovery and leads',c:'WF 01',i:[
+  {id:'disc',n:'Digital discovery and site inventory',d:'Pages, URLs, analytics and who controls Clubessential, the domain and forms',p:[950,1750]},
+  {id:'mem',n:'Membership page and tour form',d:'Request a tour, acknowledgement, staff routing, one lead queue',p:[1500,2800],core:1},
+  {id:'evt',n:'Events and outings page',d:'Ask about a date: weddings, banquets and outings to Jennifer\'s team',p:[1500,3500]},
+  {id:'web',n:'Public website redevelopment',d:'Audience-first navigation: golf, membership, events, amenities, guests',p:[7500,15000]},
+  {id:'gmb',n:'Google and directory cleanup',d:'Claim the profile, fix "Halls Crossroads", approved photos and hours',p:[600,1200]},
+  {id:'arr',n:'First-visit guest guide',d:'Phone-friendly arrival guide and printable copy, the Oakmont and Merion model',p:[650,1250]}]},
+ {t:'Course film and player experience',c:'WF 02',i:[
+  {id:'holefilm',n:'Individual hole film',d:'Tee view, route reveal, hazard and green finish, horizontal and vertical',p:[550,950],u:'per hole'},
+  {id:'rest',n:'Remaining 15-hole production',d:'Completes the 18-hole film library after the pilot',p:[9000,15000],core:1},
+  {id:'guide',n:'18-hole guide build-out',d:'Every hole: par, tees, one playing tip, video, previous / next',p:[3500,6500],core:1},
+  {id:'qr',n:'Printed scorecard and QR kit',d:'Approved rating, slope and stroke index; tee-side QR to each hole',p:[950,1900]},
+  {id:'cards',n:'Digital player card kit',d:'The Muirfield standard: a card and companion guide for every hole',p:[850,1750]},
+  {id:'hero',n:'Club hero film',d:'Golf, pool, courts, the ballroom and the 19th Hole in one film',p:[2500,5500]},
+  {id:'photo',n:'Seasonal photo library',d:'Spring, summer, fall color and snow, cleared for reuse',p:[900,1800],u:'per session'}]},
+ {t:'Members, events and partners',c:'WF 03 · 05',i:[
+  {id:'cal',n:'Calendar and RSVP rollout',d:'One official calendar, owners, reminders, the NGLA model',p:[1200,2800]},
+  {id:'hand',n:'Member guide and quick start',d:'Sign-in, tee times, RSVP, guests, dining and help on one page',p:[900,1900]},
+  {id:'portal',n:'Member portal optimization',d:'Fewer steps for the tasks members do most',p:[2500,6000]},
+  {id:'mcard',n:'Digital member card discovery',d:'Assess what the platform supports before anything is built',p:[750,1500]},
+  {id:'appspec',n:'Member and partner app specification',d:'Written scope before pricing any custom app',p:[2500,5000]},
+  {id:'tourn',n:'Signature tournament media',d:'Event hub, player and pairing cards, daily recap, results archive',p:[2000,4500],u:'per event'},
+  {id:'spons',n:'Outing and sponsor kit',d:'Event story, media inventory, approved logos and deadlines',p:[900,2200]}]},
+ {t:'Recurring media and measurement',c:'WF 04 · 06',i:[
+  {id:'edit',n:'Editorial setup',d:'Categories, shot lists, approvals, consent tracking',p:[850,1650]},
+  {id:'news',n:'Member newsletter',d:'Monthly digest of events, results and course notes',p:[450,900],mo:1},
+  {id:'meas',n:'Measurement setup',d:'GA4 events, link taxonomy, QR placement labels, baseline report',p:[800,1800],core:1},
+  {id:'ads',n:'Paid campaign management',d:'Only once the lead path works; judged on qualified leads',p:[650,1250],mo:1,u:'+ ad spend'}]},
+ {t:'3D and SkyCaddy',c:'3D',i:[
+  {id:'sky',n:'SkyCaddy members\' app',d:'All 18 holes in 3D, member accounts, AI caddie, live GPS and scoring',tbd:1}]}];
+const PRODS=[
+ ['3-hole pilot',['pilot']],['Full-course video + mobile guide',['rest','guide']],['Membership film + tour page',['hero','mem']],['Wedding, banquet and outing inquiries',['evt']],['QR scorecard',['qr']],['First-visit guest guide',['arr']],['Seasonal photography',['photo']],['Monthly social',[],'content'],['Member calendar + handbook',['cal','hand']],['Tournament coverage + player cards',['tourn','cards']],['Sponsor sales kit',['spons']],['Google Maps presence',['gmb'],'local']];
+const ALL={};GROUPS.forEach(g=>g.i.forEach(x=>ALL[x.id]=x));
+const st={tier:null,add:new Set(['pilot','sky'])};
+const fr=p=>p[0]===p[1]?fmt(p[0]):fmt(p[0])+'–'+fmt(p[1]).replace('$','');
+$('#tiers').innerHTML=TIERS.map(t=>`<button class="tier" data-t="${t.id}" aria-pressed="false"><div class="im" style="background-image:url(${t.img})"></div><div class="bd"><span class="k">${t.rec?'Recommended after the pilot':'Monthly plan'}</span><h3>${t.n}</h3><div class="pr">${fr(t.p)}<small>per month</small></div><p style="color:var(--mut);font-size:14px">${esc(t.f)}</p><ul>${t.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="pk">Add to quote</span></div></button>`).join('');
+$('#groups').innerHTML=GROUPS.map(g=>`<div class="grp rv"><h3>${g.t} <span>${g.c}</span></h3><div class="items">${g.i.map(x=>`<button type="button" class="it${x.lock?' lock':''}" data-id="${x.id}" aria-pressed="false"><i class="bx"></i><span><b>${esc(x.n)}${x.core?'<span class="tag">CORE</span>':''}${x.lock?'<span class="tag">BOARD VOTE</span>':''}</b><small>${esc(x.d)}</small></span><span class="am">${x.tbd?'TBD':fr(x.p)+(x.mo?'/mo':'')}${x.u?`<i>${x.u}</i>`:''}</span></button>`).join('')}</div></div>`).join('');
+$('#prods').innerHTML=PRODS.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false"><b>${String(i+1).padStart(2,'0')}</b>${esc(p[0])}</button>`).join('');
+function rq(){const T=TIERS.find(t=>t.id===st.tier);let mo=[0,0],one=[0,0];const L=[];const ad=(a,p)=>{a[0]+=p[0];a[1]+=p[1]};if(T){ad(mo,T.p);L.push([T.n+' plan',fr(T.p)+'/mo'])}
+ st.add.forEach(id=>{const x=ALL[id];if(x.tbd)return;if(x.mo){ad(mo,x.p);L.push([x.n,fr(x.p)+'/mo'])}else{ad(one,x.p);L.push([x.n,fr(x.p)])}});
+ $('#lines').innerHTML=L.map(l=>`<span>${esc(l[0])}</span><span>${l[1]}</span>`).join('');$('#tMo').textContent=fr(mo);$('#tOne').textContent=fr(one);
+ $('#tYr').textContent=`First 12 months: ${fr([one[0]+mo[0]*12,one[1]+mo[1]*12])}, plus SkyCaddy (to be determined). Ranges firm up once scope is confirmed. Only the $3,690 pilot is up for a vote now.`;
+ $('#tbd').style.display=st.add.has('sky')?'block':'none';
+ $$('.tier').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.tier));$$('.it').forEach(b=>b.setAttribute('aria-pressed',st.add.has(b.dataset.id)));
+ $$('#prods button').forEach(b=>{const p=PRODS[b.dataset.p];b.setAttribute('aria-pressed',p[1].every(id=>st.add.has(id))&&(!p[2]||st.tier===p[2]||(p[2]==='content'&&st.tier==='managed')))});
+ rq.text=`Beaver Brook G&CC · Above All Media quote\n${L.map(l=>l[0]+': '+l[1]).join('\n')}${st.add.has('sky')?'\nSkyCaddy members\' app: to be determined':''}\nMonthly: ${fr(mo)} · One-time: ${fr(one)}`;}
+$('#prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRODS[b.dataset.p];const on=b.getAttribute('aria-pressed')==='true';p[1].forEach(id=>{if(ALL[id].lock)return;on?st.add.delete(id):st.add.add(id)});if(p[2])st.tier=on?(st.tier===p[2]?null:st.tier):(st.tier==='managed'&&p[2]==='content'?'managed':p[2]);rq()});
+$('#tiers').addEventListener('click',e=>{const b=e.target.closest('.tier');if(!b)return;st.tier=st.tier===b.dataset.t?null:b.dataset.t;rq()});
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b||b.classList.contains('lock'))return;const id=b.dataset.id;st.add.has(id)?st.add.delete(id):st.add.add(id);rq()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rq.text);$('#copied').textContent='Copied. Paste it into an email to Chandler.'}catch(e){$('#copied').textContent='Copy was blocked here. Select the lines above instead.'}});
+rq();
+// tilt
+$$('.tier').forEach(t=>{t.addEventListener('pointermove',e=>{if(reduce)return;const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});t.addEventListener('pointerleave',()=>t.style.transform='')});
+
+/* caddie calculator (hole 7) */
+const BAGC=[['5 Wood',210],['4 Hybrid',195],['5 Iron',182],['6 Iron',172],['7 Iron',161],['8 Iron',149]];
+function calc(){const w=+$('#cW').value,t=+$('#cT').value,lie=$('#cL').value;$('#cWo').textContent=(w<0?'helping ':'')+Math.abs(w)+' mph';$('#cTo').textContent=t+'°F';
+ const p=BB.playsLike(178,{head:w,elev:15,temp:t,lie});let pick=BAGC[BAGC.length-1],eff=1;for(let i=BAGC.length-1;i>=0;i--){if(BAGC[i][1]>=p.total){pick=BAGC[i];break}pick=BAGC[0]}
+ eff=Math.min(1,p.total/pick[1]);$('#cPL').textContent=Math.round(p.total);$('#cClub').textContent=pick[0];$('#cEff').textContent=eff>.97?'Full swing. Aim at the left half; short-left is the miss.':eff>.9?`Smooth ${Math.round(eff*100)}%. Take the extra club and commit.`:`Three-quarter, about ${Math.round(eff*100)}%. Choke down.`;
+ const r=v=>(v>=0?'+':'−')+Math.abs(Math.round(v));
+ $('#cTab').innerHTML=`<tr><td>On the card</td><td>178</td></tr><tr><td>Elevated green (+54 ft, USGS survey)</td><td>${r(p.elevAdj)}</td></tr><tr><td>Wind</td><td>${r(p.windAdj)}</td></tr><tr><td>Temperature</td><td>${r(p.tempAdj)}</td></tr><tr><td>Lie</td><td>${r(p.lieAdj)}</td></tr><tr><td>Altitude ~1,000 ft</td><td>${r(p.altAdj)}</td></tr>`;}
+['cW','cT','cL'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* 3D */
+if(window.THREE&&window.BB){
+ function mk(canvas,ultra){const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));const S=new THREE.Scene();if(ultra&&BB.ultra){const U=BB.ultra.setup(THREE,R,S,{shadowSize:innerWidth<700?2048:4096});canvas.style.filter='saturate(1.16) contrast(1.06)';const C=new THREE.PerspectiveCamera(44,1,1,9000);const fit=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(canvas);fit();return {R,S,C,U,g:null,h:null};}S.fog=new THREE.Fog(0xaec4cc,280,950);
+  S.add(new THREE.HemisphereLight(0xdff0ff,0x2a3a22,.62));const d=new THREE.DirectionalLight(0xfff0d0,.85);d.position.set(-200,300,140);S.add(d);S.add(BB.mountains(THREE,720));
+  const C=new THREE.PerspectiveCamera(46,1,1,3000);const fit=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(canvas);fit();return {R,S,C,g:null,h:null};}
+ function setHole(v,i){if(v.g){v.S.remove(v.g);v.g.traverse(o=>o.geometry&&o.geometry.dispose())}v.h=BB.HOLES[i];if(v.U&&v.h.geo){v.g=BB.ultra.makeUltra(THREE,v.h,{res:innerWidth<700?2:1,trees:true});v.U.fit(v.g)}else v.g=BB.makeHole(THREE,v.h,{res:innerWidth<700?3:2.2,trees:false});v.S.add(v.g);v.b=BB.build(v.h)}
+ const E=(h,x,y)=>BB.elevYds(h,x,y);
+ // hero flyover
+ const hv=mk($('#hero3d'));const seq=[0,3,6];let si=0,t0=performance.now();setHole(hv,seq[0]);
+ const PL={6:'~193 yds',0:'~412 yds',3:'~137 yds'};
+ function hud(){const h=hv.h;$('#hudH').textContent='Hole '+h.n;$('#hudN').textContent='Par '+h.par+(h.n===7?' · signature':h.n===1?' · the opener':' · 12-pace green');$('#hudY').textContent=h.y[0]+' yds';$('#hudP').textContent=PL[h.n-1]||'';$('#hudC').textContent=h.hm}
+ hud();let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe($('#hero3d'));
+ let heroVideo=false;const vid=$('#herov');vid.muted=true;const big=Math.max(screen.width,screen.height)*devicePixelRatio>=2400;const FILMS=[[1,0],[4,3],[7,6]];let vi=0;
+ function playFilm(){const f=FILMS[vi];vid.src='films/hole-'+f[0]+(big?'-4k':'-1080')+'-clean.mp4';const p=vid.play();if(p)p.then(()=>{vid.classList.add('on');heroVideo=true;hv.h=BB.HOLES[f[1]];hud();$('#hudM').textContent='Rough draft · computer-rendered'}).catch(()=>{})}
+ vid.addEventListener('ended',()=>{vi=(vi+1)%FILMS.length;playFilm()});
+ let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started&&!reduce){started=true;playFilm()}else if(!e[0].isIntersecting&&started)vid.pause();else if(e[0].isIntersecting&&started)vid.play().catch(()=>{})},{threshold:.05}).observe($('#course'));
+ $('.tabs2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vi=+b.dataset.f;started=true;playFilm()});
+ vid.addEventListener('play',()=>$$('.tabs2 button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===vi)));
+ // pilot viewer
+ const pv=mk($('#pilot3d'),true);let pIdx=0;setHole(pv,0);let yaw=0.5,pitch=.55,dist=1,drag=null,pVis=false;
+ new IntersectionObserver(e=>pVis=e[0].isIntersecting).observe($('#pilot3d'));
+ const cvp=$('#pilot3d');cvp.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];cvp.setPointerCapture(e.pointerId);cvp.style.cursor='grabbing'});
+ cvp.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.006;pitch=Math.max(.15,Math.min(1.2,drag[3]+(e.clientY-drag[1])*.004))});
+ const up=()=>{drag=null;cvp.style.cursor='grab'};cvp.addEventListener('pointerup',up);cvp.addEventListener('pointercancel',up);
+ cvp.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();dist=Math.max(.5,Math.min(1.6,dist+e.deltaY*.001))},{passive:false});
+ function info(i){const h=BB.HOLES[i];$('#hinfo').innerHTML=`<span class="k">Hole ${h.n} · Par ${h.par}${h.wpar?` (women's par ${h.wpar})`:''} · Men's hcp ${h.hm} · Women's hcp ${h.hw}</span><h3 style="font-size:34px">${h.n===1?'The opening view':h.n===4?'Twelve paces wide':'The one the members fear'}</h3>
+  <div class="yd">${h.y.map((y,k)=>`<div><b>${y}</b>${BB.TEES[k]}</div>`).join('')}</div>
+  <p class="quote">${esc(h.note.split('. ').slice(0,2).join('. '))}.</p><p class="small">From the Beaver Brook course guide</p>
+  <p><b style="color:var(--gold-l)">SkyCaddy's playing tip:</b> <span style="color:var(--mut)">${esc(h.tip)}</span></p><p class="small">Draft tip for golf staff approval, as the proposal requires.</p>
+  <a class="btn" href="skycaddy.html#hole-${h.n}" target="_blank" rel="noopener">Play Hole ${h.n} in SkyCaddy</a>`}
+ info(0);
+ $$('.viewer .tabs button').forEach(b=>b.addEventListener('click',()=>{pIdx=+b.dataset.h;setHole(pv,pIdx);info(pIdx);$$('.viewer .tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ const tmpV=new THREE.Vector3();
+ function loop(now){
+  if(heroVis&&!heroVideo){const h=hv.h,b=hv.b;const dur=reduce?1e9:15000;let f=((now-t0)%dur)/dur;if(!reduce&&now-t0>dur){t0=now;si=(si+1)%seq.length;setHole(hv,seq[si]);hud();f=0}
+   const P=b.pts;const ease=f<.5?2*f*f:1-((-2*f+2)**2)/2;const s=Math.min(b.L,ease*b.L*1.0);const i=Math.min(P.length-1,Math.round(s/2));const p=P[i];
+   const ahead=P[Math.min(P.length-1,i+Math.round(60/2))];const alt=(h.geo?85:35)+Math.sin(f*Math.PI)*(h.geo?25:25);const cx=p.x-p.tx*(h.geo?60:40)+(h.geo?6:18),cy=p.y-p.ty*(h.geo?60:40);
+   hv.C.position.set(cx,Math.max(E(h,p.x,p.y),E(h,cx,cy))+alt,-cy);const g=b.green;hv.C.lookAt(f>.55?g.x:ahead.x,E(h,g.x,g.y)*.6+E(h,ahead.x,ahead.y)*.4,-(f>.55?g.y:ahead.y));
+   if(h.geo){const m=P[Math.floor(P.length*.5)];const Rr=Math.max(210,b.L*.8);const yw=.35-f*.7;const pt=.72-Math.sin(f*Math.PI)*.1;const me=E(h,m.x,m.y);hv.C.position.set(m.x+Math.sin(yw)*Rr*Math.cos(pt),me+Rr*Math.sin(pt),-m.y+Math.cos(yw)*Rr*Math.cos(pt));hv.C.lookAt(m.x-Rr*.28*Math.cos(yw),me,-m.y+Rr*.28*Math.sin(yw));}
+   if(reduce){hv.C.position.set(P[0].x+30,E(h,P[0].x,P[0].y)+60,-(P[0].y-60));hv.C.lookAt(g.x,E(h,g.x,g.y),-g.y)}
+   hv.R.render(hv.S,hv.C);}
+  if(pVis&&pv.h){const g=pv.b.green,P=pv.b.pts,mid=P[Math.floor(P.length*.55)];if(!drag&&!reduce)yaw+=.0009;const R=Math.max(170,pv.b.L*.8)*dist;
+   pv.C.position.set(mid.x+Math.sin(yaw)*R*Math.cos(pitch),E(pv.h,mid.x,mid.y)+R*Math.sin(pitch),-mid.y+Math.cos(yaw)*R*Math.cos(pitch));pv.C.lookAt(mid.x,E(pv.h,mid.x,mid.y),-mid.y);
+   if(pv.g.userData.flag)pv.g.userData.flag.rotation.y=Math.sin(now/400)*.3;pv.R.render(pv.S,pv.C);}
+  requestAnimationFrame(loop);}
+ requestAnimationFrame(loop);
+}
+}
+
+/* player-card lightbox + tilt */
+(function(){const lb=document.getElementById('lb'),im=document.getElementById('lbi');if(!lb)return;
+ document.querySelectorAll('.pc button').forEach(b=>{b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.showModal()});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--rx','0deg')})}});
+ document.getElementById('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});})();
+
+</script>
+</body></html>

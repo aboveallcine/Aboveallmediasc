@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyCaddy · Beaver Brook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE: a shipped members' app, calm and exact like a tour caddie's yardage book.
+   IDEA: the Beaver Brook yardage book come alive: every hole in 3D, a caddie's card beside it.
+   PICTURE: the 3D hole fills the screen; the caddie card and controls float over it.
+   COLOUR and TYPE: East Tennessee pine night (#0b1510), oak-leaf greens, club gold; Cormorant for names, Manrope for data.
+   LAYOUT: top bar (hole + modes), 3D stage, right rail on desktop / bottom sheet on phones. */
+:root{--bg:#0b1510;--panel:rgba(11,21,16,.86);--panel2:rgba(20,34,26,.92);--line:rgba(214,178,106,.22);--line2:rgba(214,178,106,.45);--gold:#d6b26a;--gold-l:#f1dca6;--fg:#f1ece0;--mut:#a9b2a4;--dim:#6f7a6d;--ok:#9fd8a8;--bad:#ef7d68;--warn:#e8b25b;--water:#7cc4dd;
+--fd:"Cormorant Garamond",Georgia,serif;--fb:"Manrope",system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 var(--fb);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#sky{position:fixed;inset:0;background:linear-gradient(#5d8fb5 0%,#9cc0d6 46%,#d9e3dc 62%,#a8b9a3 100%)}
+#stage{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(rgba(8,15,11,.9),rgba(8,15,11,.55) 70%,transparent);z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand img{height:34px;width:auto}
+.brand b{font-family:var(--fd);font-size:24px;font-weight:600;letter-spacing:.01em;line-height:1}
+.brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:.04em}
+.holepick{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.holepick button{width:36px;height:36px;border:0;background:transparent;border-radius:50%;font-size:18px}
+.holepick button:hover{background:rgba(214,178,106,.15)}
+.holepick .hn{padding:0 8px;text-align:center;line-height:1.1;min-width:118px}
+.holepick .hn b{font-family:var(--fd);font-size:20px}.holepick .hn span{display:block;font-size:11px;color:var(--mut)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;z-index:6;backdrop-filter:blur(10px)}
+.tabs button{border:0;background:transparent;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mut);min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1b160b}
+.rail{position:fixed;right:12px;top:72px;bottom:76px;width:min(380px,calc(100vw - 24px));overflow:auto;z-index:4;display:grid;gap:10px;align-content:start;scrollbar-width:thin}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(12px)}
+.card h2{font-family:var(--fd);font-weight:600;font-size:26px;margin:0 0 2px;line-height:1.05}
+.card h3{font-size:12px;color:var(--gold);margin:0 0 8px;font-weight:700;letter-spacing:.03em}
+.lbl{font-size:12px;color:var(--mut)}
+.big{font-family:var(--fd);font-size:44px;line-height:1;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.pl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;margin-top:8px}
+.pl span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl .tot{border-top:1px solid var(--line);padding-top:4px;font-weight:700}
+.odds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.odds div{background:rgba(255,255,255,.04);border-radius:10px;padding:6px;text-align:center}
+.odds b{display:block;font-size:17px}.odds small{font-size:11px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--gold-l)}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--gold-l);border-radius:999px;padding:11px 18px;font-weight:700;min-height:44px}
+.btn.g{background:var(--gold);color:#1b160b}
+.btn:disabled{opacity:.45;cursor:default}
+.clubs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.clubs button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:6px 10px;font-size:12px;text-align:center;min-height:44px}
+.clubs button b{display:block;font-size:13px}
+.clubs button[aria-pressed=true]{border-color:var(--gold);background:rgba(214,178,106,.18)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.slider{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.slider output{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:10px 16px;z-index:8;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.hud{position:fixed;left:12px;top:72px;z-index:4;display:grid;gap:8px;width:220px}
+.wind{display:flex;align-items:center;gap:10px}
+.wind svg{flex:none}
+.gps{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px}
+.gps b{font-size:24px;font-family:var(--fd);display:block;line-height:1}
+.gps small{font-size:11px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 3px;text-align:center;border-bottom:1px solid rgba(214,178,106,.12)}
+th{color:var(--mut);font-weight:600}
+td.me{font-weight:800}
+.eagle{background:#d6b26a;color:#1b160b;border-radius:50%}.birdie{outline:1.5px solid var(--ok);border-radius:50%}.bogey{outline:1.5px solid var(--warn)}.dbl{outline:2px double var(--bad)}
+.bag{display:grid;gap:6px}
+.bag .c{display:grid;grid-template-columns:22px 82px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.bag input[type=number]{width:64px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:6px;font-size:16px;text-align:right}
+.bar{height:8px;border-radius:4px;background:linear-gradient(90deg,#4b7a3d,var(--gold))}
+.field{display:grid;gap:4px;margin-bottom:10px}
+.field input,.field select{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.lb div{display:grid;grid-template-columns:24px 1fr 44px 44px;gap:6px;padding:6px 0;border-bottom:1px solid rgba(214,178,106,.12);font-size:13px}
+.lb .you{color:var(--gold-l);font-weight:700}
+details summary{cursor:pointer;color:var(--gold-l);font-size:13px;font-weight:600}
+details p{font-size:13px;color:var(--mut)}
+.alt{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;font-size:12px;color:var(--mut);margin-top:8px}
+.alt span:nth-child(3n+1){color:var(--fg)}
+.loader{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;transition:opacity .5s}
+.loader div{text-align:center}.loader img{height:90px}.loader p{color:var(--mut)}
+.sample{font-size:11px;color:var(--dim)}
+.hide{display:none!important}
+@media(max-width:760px){
+ .rail{top:auto;bottom:70px;left:8px;right:8px;width:auto;max-height:46vh}
+ .hud{top:118px;width:170px}.hud .card{padding:10px 12px}
+ .tabs button{padding:10px 11px}.brand small{display:none}.brand b{font-size:20px}
+ .holepick .hn{min-width:96px}
+}
+.credit{position:fixed;left:10px;bottom:4px;font-size:10px;color:rgba(241,236,224,.55);z-index:4;pointer-events:none;max-width:60vw}
+@media(max-width:700px){.credit{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style></head><body>
+<div id="sky"></div>
+<canvas id="stage" aria-label="3D model of the selected Beaver Brook hole"></canvas>
+<div class="loader" id="loader"><div><img src="img/logo-cream.png" alt="Beaver Brook Golf and Country Club"><p>Loading SkyCaddy…</p></div></div>
+
+<header class="top">
+ <div class="brand"><img src="img/logo-cream.png" alt="Beaver Brook"><div><b>SkyCaddy</b><small>Beaver Brook · pilot holes 1, 4 &amp; 7</small></div></div>
+ <div class="holepick"><button id="prev" aria-label="Previous hole">‹</button><div class="hn" id="hname"><b>Hole 1</b><span>Par 4 · 427 yds</span></div><button id="next" aria-label="Next hole">›</button></div>
+</header>
+
+<div class="hud" id="hud">
+ <div class="card">
+  <div class="wind"><svg width="46" height="46" viewBox="-23 -23 46 46" aria-hidden="true"><circle r="21" fill="none" stroke="rgba(214,178,106,.35)"/><g id="warrow"><path d="M0-16 L6 4 L0 0 L-6 4Z" fill="#d6b26a"/></g></svg>
+   <div><div class="lbl">Wind · temp</div><b id="wtxt">8 mph</b><div class="note" id="ttxt">52°F</div></div></div>
+  <button class="btn" id="cond" style="margin-top:8px;padding:6px 12px;min-height:36px;font-size:12px">Change conditions</button>
+  <div id="condbox" class="hide" style="margin-top:8px">
+   <div class="slider"><span>Wind</span><input type="range" id="wmph" min="0" max="25" value="8"><output id="wmphO">8</output></div>
+   <div class="slider"><span>From</span><input type="range" id="wdir" min="0" max="345" step="15" value="20"><output id="wdirO">20°</output></div>
+   <div class="slider"><span>Temp</span><input type="range" id="tmp" min="30" max="100" value="52"><output id="tmpO">52°</output></div>
+   <label class="row note"><input type="checkbox" id="firm"> Firm turf</label>
+   <p class="sample">Sample conditions. The member app reads live wind and temperature for 6800 Beaver Brook Dr.</p>
+  </div>
+ </div>
+ <div class="card" id="gpsCard"><h3>To the pin · yards</h3><div class="gps"><div><b id="gF">–</b><small>Front</small></div><div><b id="gC">–</b><small>Center</small></div><div><b id="gB">–</b><small>Back</small></div></div><div class="note" id="gLie" style="margin-top:6px"></div></div>
+</div>
+
+<aside class="rail" id="rail"></aside>
+<nav class="tabs" aria-label="SkyCaddy sections">
+ <button data-m="play" aria-pressed="true">Play at home</button><button data-m="live" aria-pressed="false">Live round</button><button data-m="bag" aria-pressed="false">My bag</button><button data-m="card" aria-pressed="false">Scorecard</button><button data-m="me" aria-pressed="false">Member</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<div class="credit">Real terrain in layers: USGS NAIP aerial + USGS 3DEP elevation (public domain), summer-graded, with sun shadows. Routing © OpenStreetMap contributors. Above All Media drone survey replaces it at full build.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geo/geo.js"></script>
+<script src="geo/ctx.js"></script>
+<script src="js/course.js"></script>
+<script src="js/ultra.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('sc_bb3_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sc_bb3_'+k,JSON.stringify(v))}catch(e){}}};
+const H=BB.HOLES.filter(h=>h.geo);const NH=H.length;const PAR=H.reduce((a,h)=>a+h.par,0);
+const st={hole:LS.get('hole',0),mode:'play',tee:0,bag:LS.get('bag',BB.DEFAULT_BAG.map(c=>[c[0],c[1],1])),
+ me:LS.get('me',{name:'',num:'',hcp:14,tee:0}),cond:{wind:{mph:8,from:20},temp:52,firm:false},
+ round:LS.get('round',{type:'practice',scores:Array(NH).fill(null),putts:Array(NH).fill(null),fir:Array(NH).fill(null),gir:Array(NH).fill(null),started:Date.now()}),
+ history:LS.get('history',[]),ball:null,strokes:0,putts:0,club:null,eff:1,aim:0,busy:false,shots:[],live:{pos:null,marks:[]},advice:null,firstShotLie:null,reachedGreenIn:null};
+st.tee=st.me.tee||0;
+const bag=()=>st.bag.filter(c=>c[2]&&c[1]>0).map(c=>[c[0],c[1]]);
+const skill=()=>.55+Math.min(36,Math.max(0,+st.me.hcp||14))/22;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* ---------- three ---------- */
+const cv=$('#stage');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new THREE.Scene();const U=BB.ultra?BB.ultra.setup(THREE,R,scene,{shadowSize:innerWidth<700?2048:4096}):null;if(U)cv.style.filter='saturate(1.16) contrast(1.06)';else scene.fog=new THREE.Fog(0xb8ccd2,260,900);
+const cam=new THREE.PerspectiveCamera(48,1,.5,9000);
+if(!U){scene.add(new THREE.HemisphereLight(0xdff0ff,0x2a3a22,.62));const sun=new THREE.DirectionalLight(0xfff1d6,.8);sun.position.set(-200,300,120);scene.add(sun);}
+if(!U)scene.add(BB.mountains(THREE,700));
+let holeGrp=null,groundMesh=null;
+const ballM=new THREE.Mesh(new THREE.SphereGeometry(.75,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(ballM);
+const ring=new THREE.Mesh(new THREE.RingGeometry(1.3,2,32),new THREE.MeshBasicMaterial({color:0xd6b26a,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;scene.add(ring);
+const tgtM=new THREE.Mesh(new THREE.RingGeometry(3,4.4,40),new THREE.MeshBasicMaterial({color:0xf1dca6,transparent:true,opacity:.85,depthTest:false}));tgtM.rotation.x=-Math.PI/2;tgtM.renderOrder=3;scene.add(tgtM);
+const lineMat=new THREE.LineDashedMaterial({color:0xf1dca6,dashSize:4,gapSize:3,transparent:true,opacity:.9,depthTest:false});let aimLine=null;
+let tracer=null;const tracerMat=new THREE.LineBasicMaterial({color:0xffe6a0,transparent:true,opacity:.95});
+const shotDots=new THREE.Group();scene.add(shotDots);
+function v3(x,y,lift){return new THREE.Vector3(x,BB.elevYds(cur(),x,y)+(lift||0),-y)}
+function cur(){return H[st.hole]}
+function teeXY(h){const b=BB.build(h);const s=Math.max(0,b.L-h.y[st.tee]);return BB.toXY(h,s,0)}
+function pin(){return holeGrp?holeGrp.userData.pin:BB.pinXY(cur(),'middle')}
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+let camGoal={p:new THREE.Vector3(),t:new THREE.Vector3()},camNow={p:new THREE.Vector3(0,80,80),t:new THREE.Vector3()};
+function camBehind(from,to,dist,h){dist=dist||40;h=h||20;const a=v3(from[0],from[1]),b=v3(to[0],to[1]);const d=b.clone().sub(a);d.y=0;d.normalize();
+ camGoal.p.copy(a).addScaledVector(d,-(dist||28));camGoal.p.y=a.y+(h||14);camGoal.t.copy(a).addScaledVector(d,Math.min(160,a.distanceTo(b)*.7));camGoal.t.y=(a.y+b.y)/2;}
+function camOver(){const b=BB.build(cur());const c=b.pts[Math.floor(b.pts.length/2)];const s=b.L;camGoal.p.set(c.x-40,s*.95+80,-c.y+s*.25);camGoal.t.set(c.x,0,-c.y)}
+function loadHole(i){st.hole=(i+NH)%NH;LS.set('hole',st.hole);const h=cur();
+ if(holeGrp){scene.remove(holeGrp);holeGrp.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+ holeGrp=U&&h.geo?BB.ultra.makeUltra(THREE,h,{res:innerWidth<700?2:1}):BB.makeHole(THREE,h,{res:innerWidth<700?2.6:2});if(U&&h.geo)U.fit(holeGrp);scene.add(holeGrp);groundMesh=holeGrp.children[0];
+ while(shotDots.children.length)shotDots.remove(shotDots.children[0]);if(tracer){scene.remove(tracer);tracer=null}
+ st.ball=teeXY(h);st.strokes=0;st.putts=0;st.shots=[];st.firstShotLie=null;st.reachedGreenIn=null;st.live.pos=teeXY(h);st.live.marks=[];
+ $('#hname').innerHTML=`<b>Hole ${h.n}</b><span>Par ${h.par} · ${h.y[st.tee]} yds · Hcp ${h.hm}</span>`;
+ placeBall();think();if(st.mode==='live')camOver();else camBehind(st.ball,pin(),42,26);render();}
+function placeBall(){const p=st.mode==='live'?st.live.pos:st.ball;ballM.position.copy(v3(p[0],p[1],.75));ring.position.copy(v3(p[0],p[1],.25));gps(p)}
+function gps(p){const h=cur(),g=BB.build(h).green;const P=pin();const d=Math.hypot(P[0]-p[0],P[1]-p[1]);const half=h.green.d/2;
+ const toC=Math.hypot(g.x-p[0],g.y-p[1]);$('#gF').textContent=Math.max(0,Math.round(toC-half));$('#gC').textContent=Math.round(toC);$('#gB').textContent=Math.round(toC+half);
+ const lie=BB.surface(h,p[0],p[1]);$('#gLie').textContent=`Lie: ${lie} · ${Math.round(d)} yds to the flag`;}
+function setAimVisual(){if(aimLine){scene.remove(aimLine);aimLine.geometry.dispose();aimLine=null}
+ const a=st.advice;if(!a||a.type!=='full'||st.mode!=='play'){tgtM.visible=false;return}
+ const t=landingPreview();tgtM.visible=true;tgtM.position.copy(v3(t[0],t[1],.6));
+ const pts=[];const A=v3(st.ball[0],st.ball[1],1),B=v3(t[0],t[1],1);for(let i=0;i<=30;i++){const f=i/30;const p=A.clone().lerp(B,f);p.y+=Math.sin(f*Math.PI)*Math.min(40,A.distanceTo(B)*.14);pts.push(p)}
+ aimLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat);aimLine.computeLineDistances();aimLine.renderOrder=2;scene.add(aimLine);}
+function aimDeg(){const a=st.advice;const base=BB.bearing(st.ball,a&&a.target?a.target:pin());const dist=Math.max(20,Math.hypot((a&&a.target?a.target:pin())[0]-st.ball[0],(a&&a.target?a.target:pin())[1]-st.ball[1]));return base+Math.atan2(st.aim,dist)*180/Math.PI}
+function landingPreview(){const c=st.bag.find(x=>x[0]===st.club)||st.bag[0];const r=BB.simulate(cur(),st.ball,st.club,c[1],st.eff,aimDeg(),st.cond,()=>.5,0);return r.land}
+
+/* ---------- caddie brain ---------- */
+function think(){const h=cur();const from=st.mode==='live'?st.live.pos:st.ball;
+ st.advice=BB.advise(h,from,bag(),st.cond,{pin:pin(),skill:skill()});
+ if(st.advice&&st.advice.type==='full'){st.club=st.advice.club;st.eff=st.advice.eff;st.aim=Math.round(st.advice.aimOffset)}
+ rail();setAimVisual();}
+function lieTips(a){const h=cur();const p=st.mode==='live'?st.live.pos:st.ball;const t=[];
+ const ahead=BB.toXY(h,BB.locate(h,p[0],p[1]).s+6,0);const slope=BB.elevYds(h,ahead[0],ahead[1])-BB.elevYds(h,p[0],p[1]);
+ if(a.lie==='rough')t.push('Rough: expect a flyer with less spin. The ball will release on landing, so plan for 5–8 yards of run.');
+ if(a.lie==='bunker')t.push('Bunker: open the face, dig the feet in, splash 2 inches behind the ball and swing through to a full finish.');
+ if(a.lie==='trees')t.push('Trees: take your medicine. Punch it low back to the fairway; a recovery beats a big number.');
+ if(slope<-1.2&&a.lie!=='tee')t.push('Downhill lie: ball back in the stance, shoulders with the slope, it will come out lower and run.');
+ if(slope>1.2&&a.lie!=='tee')t.push('Uphill lie: ball forward, the slope adds loft. Take one more club.');
+ if(Math.abs(a.cross)>4)t.push(`Crosswind ${Math.round(Math.abs(a.cross))} mph from the ${a.cross>0?'left':'right'}: it will move the ball about ${Math.round(Math.abs(a.cross)*.85*(a.carry*a.eff/150))} yards. Aim is already shifted.`);
+ return t;}
+function rail(){const m=st.mode;const r=$('#rail');
+ if(m==='bag')return r.innerHTML=bagView();if(m==='card')return r.innerHTML=cardView();if(m==='me')return r.innerHTML=meView();
+ const h=cur(),a=st.advice;let html='';
+ if(m==='live')html+=liveView();
+ if(!a){r.innerHTML=html;return}
+ if(a.type==='putt'){html+=`<div class="card"><h3>Caddie · on the green</h3><h2>${Math.round(a.dist)} ft putt</h2>
+  <div class="pl"><span>Read</span><span>${esc(a.aimTxt)}</span><span>Slope</span><span>${a.uphill>0.3?'Uphill':a.uphill<-0.3?'Downhill':'Level'} ${Math.abs(a.uphill).toFixed(1)} ft</span><span>Pace</span><span>${esc(a.speed)}</span></div>
+  ${m==='play'?`<div style="margin-top:12px" class="slider"><span>Pace</span><input type="range" id="pace" min="40" max="160" value="100"><output id="paceO">100%</output></div>
+  <div class="slider"><span>Aim</span><input type="range" id="paim" min="-24" max="24" value="${a.brk}"><output id="paimO">${a.brk} in</output></div>
+  <div class="row" style="margin-top:10px"><button class="btn g" id="puttB">Putt</button><span class="note">Putt ${st.putts+1} · stroke ${st.strokes+1}</span></div>`:''}</div>`;}
+ else{const pl=a.pl;const pct=Math.round(a.eff*100);const aimTxt=Math.abs(a.aimOffset)<1.5?'Straight at the target':`${Math.round(Math.abs(a.aimOffset))} yds ${a.aimOffset<0?'left':'right'} of the target`;
+  const tgtTxt=a.reach?'the flag':`the ${a.lie==='tee'?'landing area':'lay-up spot'} ${Math.round(a.raw)} yds out`;
+  html+=`<div class="card"><h3>Caddie's call · ${esc(a.lie==='tee'?'tee shot':a.lie+' lie')}</h3>
+  <div class="row sp"><h2>${esc(a.club)}</h2><span class="pill">${pct}% swing</span></div>
+  <p class="note" style="margin:4px 0 0">${esc(a.effortTxt)}. Play to ${tgtTxt}. Aim ${aimTxt.toLowerCase()}.</p>
+  <div class="row" style="align-items:flex-end;gap:18px;margin-top:10px"><div><div class="lbl">Plays like</div><div class="big">${Math.round(pl.total)}</div></div><div class="lbl" style="padding-bottom:6px">${Math.round(a.raw)} yds on the laser<br>${Math.round(a.toPin)} to the flag</div></div>
+  <div class="pl"><span>Wind ${a.head>=0?'into':'helping'} ${Math.abs(Math.round(a.head))} mph</span><span>${sg(pl.windAdj)}</span><span>Elevation ${a.dh>=0?'up':'down'} ${Math.abs(Math.round(a.dh*3))} ft</span><span>${sg(pl.elevAdj)}</span><span>Temperature ${st.cond.temp}°F</span><span>${sg(pl.tempAdj)}</span><span>Lie</span><span>${sg(pl.lieAdj)}</span><span>Altitude ~1,000 ft</span><span>${sg(pl.altAdj)}</span><span class="tot">Plays like</span><span class="tot">${Math.round(pl.total)} yds</span></div>
+  <div class="odds"><div><b>${Math.round((a.reach?a.stats.green:a.stats.fw)*100)}%</b><small>${a.reach?'Green':'Fairway'}</small></div><div><b>${Math.round(a.stats.sand*100)}%</b><small>Sand</small></div><div><b>${Math.round(a.stats.wet*100)}%</b><small>Water</small></div><div><b>${Math.round(a.stats.ob*100)}%</b><small>OB</small></div></div>
+  <p class="sample" style="margin:6px 0 0">From 60 simulated swings with your bag and handicap ${esc(st.me.hcp)} dispersion. Expected score from here ${a.stats.exp.toFixed(2)}.</p>
+  ${a.alts.length?`<div class="alt"><span style="color:var(--mut)">Other options</span><span>Swing</span><span>Exp.</span>${a.alts.map(x=>`<span>${esc(x.club)}</span><span>${Math.round(x.eff*100)}%</span><span>${x.exp.toFixed(2)}</span>`).join('')}</div>`:''}
+  ${a.trouble.length?`<p class="note" style="margin:10px 0 0"><b style="color:var(--bad)">Trouble:</b> ${esc(a.trouble.join(', '))}.${a.safe?` Miss it <b style="color:var(--ok)">${a.safe}</b>.`:''}</p>`:''}
+  ${lieTips(a).map(t=>`<p class="note" style="margin:6px 0 0">${esc(t)}</p>`).join('')}
+  </div>`;
+  if(m==='play')html+=`<div class="card"><h3>Your shot · stroke ${st.strokes+1}</h3>
+  <div class="clubs" id="clubs">${bag().map(c=>`<button data-c="${esc(c[0])}" aria-pressed="${c[0]===st.club}"><b>${esc(c[0])}</b>${c[1]}</button>`).join('')}</div>
+  <div class="slider" style="margin-top:8px"><span>Effort</span><input type="range" id="eff" min="60" max="100" value="${Math.round(st.eff*100)}"><output id="effO">${Math.round(st.eff*100)}%</output></div>
+  <div class="slider"><span>Aim</span><input type="range" id="aim" min="-30" max="30" value="${st.aim}"><output id="aimO">${aimLbl(st.aim)}</output></div>
+  <div class="row" style="margin-top:10px"><button class="btn g" id="swing">Swing</button><button class="btn" id="reset">Caddie's call</button></div></div>`;}
+ html+=`<div class="card"><h3>Hole ${h.n} strategy</h3><p class="note" style="margin:0 0 8px">${esc(h.tip)}</p>
+  <details><summary>The club's hole notes</summary><p>${esc(h.note)}</p><p class="sample">From the Beaver Brook course guide. Strategy above is a draft for golf staff approval.</p></details></div>`;
+ r.innerHTML=html;}
+const sg=v=>(v>=0?'+':'−')+Math.abs(Math.round(v));
+const aimLbl=v=>v===0?'Center':Math.abs(v)+' yds '+(v<0?'L':'R');
+
+/* ---------- play at home ---------- */
+function swing(){if(st.busy)return;const h=cur();const c=st.bag.find(x=>x[0]===st.club);if(!c)return;st.busy=true;
+ const from=st.ball.slice();const res=BB.simulate(h,from,st.club,c[1],st.eff,aimDeg(),st.cond,Math.random,skill());
+ if(st.strokes===0)st.firstShotLie=res.lie;
+ animateFlight(from,res,()=>{st.strokes++;let msg=`${st.club}: carry ${Math.round(res.carry)} · ${res.lie}`;
+  if(res.lie==='ob'){st.strokes++;msg+=' · stroke and distance';st.ball=from}
+  else if(res.lie==='water'){st.strokes++;const back=[res.land[0]-(res.land[0]-from[0])*.12,res.land[1]-(res.land[1]-from[1])*.12];st.ball=dryDrop(back,from);msg+=' · penalty drop'}
+  else st.ball=res.end;
+  if(['green'].includes(BB.surface(h,st.ball[0],st.ball[1]))&&st.reachedGreenIn==null)st.reachedGreenIn=st.strokes;
+  const d=Math.hypot(pin()[0]-st.ball[0],pin()[1]-st.ball[1]);msg+=` · ${BB.surface(h,st.ball[0],st.ball[1])==='green'?Math.round(d*3)+' ft':Math.round(d)+' yds'} left`;toast(msg);
+  addDot(st.ball);placeBall();st.busy=false;think();camBehind(st.ball,pin(),BB.surface(h,st.ball[0],st.ball[1])==='green'?10:30,BB.surface(h,st.ball[0],st.ball[1])==='green'?5:14);});}
+function dryDrop(p,from){const h=cur();for(let i=0;i<30;i++){const f=i/30;const q=[p[0]+(from[0]-p[0])*f,p[1]+(from[1]-p[1])*f];if(BB.surface(h,q[0],q[1])!=='water')return q}return from}
+function addDot(p){const m=new THREE.Mesh(new THREE.SphereGeometry(.8,8,6),new THREE.MeshBasicMaterial({color:0xd6b26a}));m.position.copy(v3(p[0],p[1],.5));shotDots.add(m)}
+function animateFlight(from,res,done){const A=v3(from[0],from[1],1),L=v3(res.land[0],res.land[1],1),E=v3(res.end[0],res.end[1],1);const apex=res.apex;const pts=[];const t0=performance.now();const dur=Math.min(3200,900+res.carry*9);
+ if(tracer){scene.remove(tracer)}const geo=new THREE.BufferGeometry();const arr=new Float32Array(3*120);geo.setAttribute('position',new THREE.BufferAttribute(arr,3));geo.setDrawRange(0,0);tracer=new THREE.Line(geo,tracerMat);scene.add(tracer);
+ const look=A.clone().lerp(L,.55);camGoal.p.copy(A).add(new THREE.Vector3(0,22,0)).addScaledVector(L.clone().sub(A).setY(0).normalize(),-30);camGoal.t.copy(look);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function step(now){let f=Math.min(1,(now-t0)/(reduce?1:dur));const e=f;const p=A.clone().lerp(L,e);p.y+=Math.sin(e*Math.PI)*apex*(1-e*.25);ballM.position.copy(p);
+  const n=Math.floor(f*119);arr[n*3]=p.x;arr[n*3+1]=p.y;arr[n*3+2]=p.z;for(let k=0;k<n;k++){if(arr[k*3]===0&&arr[k*3+2]===0){arr[k*3]=p.x;arr[k*3+1]=p.y;arr[k*3+2]=p.z}}geo.setDrawRange(0,n+1);geo.attributes.position.needsUpdate=true;
+  if(f<1)return requestAnimationFrame(step);
+  const t1=performance.now();(function roll(now2){const g=Math.min(1,(now2-t1)/(reduce?1:600));ballM.position.copy(L.clone().lerp(E,1-(1-g)**2));if(g<1)requestAnimationFrame(roll);else done()})(t1);}
+ requestAnimationFrame(step);}
+function doPutt(){if(st.busy)return;const h=cur();const a=st.advice;const pace=+$('#pace').value/100,aimIn=+$('#paim').value;const P=pin();const from=st.ball.slice();
+ const dft=a.dist;const sk=skill();const paceErr=(pace-1)+BB.gauss(Math.random)*.06*sk;const lineErr=(aimIn-a.brk)+BB.gauss(Math.random)*(1+dft*.05)*sk;
+ const roll=dft*(1+paceErr);const holed=Math.abs(lineErr)<2.2&&roll>=dft-.2&&roll<=dft+Math.max(2.5,dft*.12);
+ st.busy=true;const dir=[(P[0]-from[0]),(P[1]-from[1])];const L=Math.hypot(dir[0],dir[1])||1;const ux=dir[0]/L,uy=dir[1]/L;
+ const endYds=holed?L:roll/3;const lat=holed?0:lineErr/36*(roll/dft);const end=holed?P:[from[0]+ux*endYds+uy*lat*-1,from[1]+uy*endYds-ux*lat*-1];
+ const A=v3(from[0],from[1],1),E=v3(end[0],end[1],holed?-.6:1);const t0=performance.now();
+ (function anim(now){const g=Math.min(1,(now-t0)/1400);ballM.position.copy(A.clone().lerp(E,1-(1-g)**2.2));if(g<1)return requestAnimationFrame(anim);
+  st.strokes++;st.putts++;st.busy=false;if(holed)return holeOut();st.ball=end;placeBall();toast(`${Math.round(Math.hypot(P[0]-end[0],P[1]-end[1])*3)} ft left`);think();})(t0);}
+function holeOut(){const h=cur();const s=st.strokes;const rel=s-h.par;const name=rel<=-2?'Eagle':rel===-1?'Birdie':rel===0?'Par':rel===1?'Bogey':rel===2?'Double bogey':`+${rel}`;
+ const R=st.round;R.scores[st.hole]=s;R.putts[st.hole]=st.putts;R.fir[st.hole]=h.par===3?null:st.firstShotLie==='fairway';R.gir[st.hole]=st.reachedGreenIn!=null&&st.reachedGreenIn<=h.par-2;LS.set('round',R);
+ toast(`${name}! ${s} on hole ${h.n}. Saved to your card.`);if(R.scores.every(x=>x!=null))saveRound();
+ setTimeout(()=>loadHole(st.hole+1),1900);}
+function saveRound(){const R=st.round;const tot=R.scores.reduce((a,b)=>a+(b||0),0);st.history.unshift({d:Date.now(),type:R.type,score:tot,par:70,putts:R.putts.reduce((a,b)=>a+(b||0),0),tee:BB.TEES[st.tee]});LS.set('history',st.history.slice(0,40));
+ st.round={type:st.mode==='live'?'live':'practice',scores:Array(NH).fill(null),putts:Array(NH).fill(null),fir:Array(NH).fill(null),gir:Array(NH).fill(null),started:Date.now()};LS.set('round',st.round);toast(`Round saved: ${tot}`)}
+
+/* ---------- live round (GPS) ---------- */
+const MEMBERS=[['J. Whitaker',8],['M. Lawson',12],['D. Cole',4],['R. Hensley',17],['K. Brooks',10]].map(([n,h])=>({n,h,thru:0,tot:0}));
+function tickBoard(){MEMBERS.forEach(m=>{if(m.thru<NH&&Math.random()<.35){const par=H[m.thru].par;const r=Math.random();m.tot+=par+(r<.12?-1:r<.6?0:r<.88?1:2);m.thru++}});if(st.mode==='live')rail()}
+setInterval(tickBoard,9000);
+function liveView(){const R=st.round;const thru=R.scores.filter(x=>x!=null).length;const myRel=R.scores.reduce((a,b,i)=>a+(b==null?0:b-H[i].par),0);
+ const rows=[...MEMBERS.map(m=>({n:m.n,rel:m.tot-H.slice(0,m.thru).reduce((a,h)=>a+h.par,0),thru:m.thru})),{n:(st.me.name||'You'),rel:myRel,thru,you:1}].sort((a,b)=>a.rel-b.rel);
+ const m=st.live.marks;const last=m[m.length-1];const P=st.live.pos;const since=last?Math.round(Math.hypot(P[0]-last.p[0],P[1]-last.p[1])):0;
+ return `<div class="card"><h3>Live round · GPS tracking</h3><p class="note" style="margin:0 0 8px">Tap the course to move your GPS dot (the member app follows your phone). Mark each shot where you hit it: SkyCaddy logs the club and distance, counts strokes and updates the leaderboard live.</p>
+ <div class="row"><button class="btn g" id="mark">Mark shot here</button><button class="btn" id="hole">Hole out</button></div>
+ <div class="pl"><span>Strokes this hole</span><span>${m.length}</span><span>Last shot</span><span>${last?esc(last.club)+' · '+(last.dist||'–')+' yds':'–'}</span><span>Walked since last mark</span><span>${since} yds</span></div>
+ <div class="slider" style="margin-top:8px"><span>Putts</span><input type="range" id="lputts" min="0" max="4" value="${st.live.putts==null?2:st.live.putts}"><output id="lputtsO">${st.live.putts==null?2:st.live.putts}</output></div></div>
+ <div class="card"><h3>Members' live leaderboard</h3><div class="lb">${rows.map((r,i)=>`<div class="${r.you?'you':''}"><span>${i+1}</span><span>${esc(r.n)}</span><span>${r.rel===0?'E':(r.rel>0?'+':'')+r.rel}</span><span>${r.thru===NH?'F':r.thru}</span></div>`).join('')}</div><p class="sample" style="margin:6px 0 0">Sample members. The club decides who appears and when.</p></div>`;}
+function markShot(){const P=st.live.pos.slice();const m=st.live.marks;const last=m[m.length-1];if(last){last.dist=Math.round(Math.hypot(P[0]-last.p[0],P[1]-last.p[1]))}
+ m.push({p:P,club:st.advice&&st.advice.type==='full'?st.advice.club:'Putter'});addDot(P);toast(`Shot ${m.length} marked${last?` · last one went ${last.dist} yds`:''}`);rail();}
+function liveHoleOut(){const h=cur();const putts=+($('#lputts')?$('#lputts').value:2);const s=st.live.marks.length+putts;if(s<1)return toast('Mark at least one shot');
+ const R=st.round;R.type='live';R.scores[st.hole]=s;R.putts[st.hole]=putts;LS.set('round',R);toast(`Hole ${h.n}: ${s} posted to the live leaderboard`);if(R.scores.every(x=>x!=null))saveRound();setTimeout(()=>loadHole(st.hole+1),1500)}
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downAt=null;
+cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;if(st.mode!=='live'||!groundMesh)return;
+ mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,cam);const hit=ray.intersectObject(groundMesh)[0];if(!hit)return;
+ st.live.pos=[hit.point.x,-hit.point.z];placeBall();think();});
+
+/* ---------- bag, card, member ---------- */
+const PRESETS={tour:1.12,low:1.04,mid:1,high:.9,senior:.82,ladies:.74};
+function bagView(){const mx=Math.max(...st.bag.map(c=>c[1]));return `<div class="card"><h3>My bag · average carry in yards</h3><p class="note" style="margin:0 0 10px">Enter how far you actually carry each club. SkyCaddy's caddie and every simulation use these numbers. Up to 14 clubs.</p>
+ <div class="row" style="margin-bottom:10px">${Object.keys(PRESETS).map(k=>`<button class="btn" data-pre="${k}" style="padding:6px 12px;min-height:36px;font-size:12px">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+ <div class="bag">${st.bag.map((c,i)=>`<label class="c"><input type="checkbox" data-in="${i}" ${c[2]?'checked':''} aria-label="${esc(c[0])} in bag"><span>${esc(c[0])}</span><span class="bar" style="width:${c[1]/mx*100}%;opacity:${c[2]?1:.3}"></span><input type="number" data-cd="${i}" value="${c[1]}" min="0" max="350" ${c[0]==='Putter'?'disabled':''} aria-label="${esc(c[0])} carry yards"></label>`).join('')}</div>
+ <p class="note" style="margin:10px 0 0">${st.bag.filter(c=>c[2]).length} clubs in the bag. Saved on this device.</p></div>`}
+function cardView(){const R=st.round;const tee=st.tee;const cell=(s,p)=>{if(s==null)return '<td></td>';const d=s-p;return `<td class="me"><span class="${d<=-2?'eagle':d===-1?'birdie':d===1?'bogey':d>=2?'dbl':''}" style="display:inline-block;min-width:20px">${s}</span></td>`};
+ const half=(a,b)=>`<table><tr><th>Hole</th>${H.slice(a,b).map(h=>`<th>${h.n}</th>`).join('')}<th>Tot</th></tr><tr><td>Yds</td>${H.slice(a,b).map(h=>`<td>${h.y[tee]}</td>`).join('')}<td>${H.slice(a,b).reduce((s,h)=>s+h.y[tee],0)}</td></tr><tr><td>Par</td>${H.slice(a,b).map(h=>`<td>${h.par}</td>`).join('')}<td>${H.slice(a,b).reduce((s,h)=>s+h.par,0)}</td></tr><tr><td>Hcp</td>${H.slice(a,b).map(h=>`<td>${h.hm}</td>`).join('')}<td></td></tr><tr><td>You</td>${H.slice(a,b).map((h,i)=>cell(R.scores[a+i],h.par)).join('')}<td class="me">${R.scores.slice(a,b).reduce((s,x)=>s+(x||0),0)||''}</td></tr></table>`;
+ const pl=R.scores.filter(x=>x!=null).length;const fir=R.fir.filter(x=>x!=null),gir=R.gir.filter(x=>x!=null);
+ return `<div class="card"><h3>Scorecard · ${esc(BB.TEES[tee])} tees · ${R.type==='live'?'live round':'practice round'}</h3><div style="overflow-x:auto">${half(0,NH)}</div>
+ <div class="odds" style="margin-top:12px"><div><b>${pl}</b><small>Holes</small></div><div><b>${R.scores.reduce((a,b,i)=>a+(b==null?0:b-H[i].par),0)}</b><small>To par</small></div><div><b>${fir.length?Math.round(fir.filter(Boolean).length/fir.length*100)+'%':'–'}</b><small>Fairways</small></div><div><b>${gir.length?Math.round(gir.filter(Boolean).length/gir.length*100)+'%':'–'}</b><small>Greens</small></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="newRound">Start a new round</button></div></div>
+ <div class="card"><h3>Saved rounds</h3>${st.history.length?st.history.map(x=>`<div class="pl" style="margin:0;padding:6px 0;border-bottom:1px solid rgba(214,178,106,.12)"><span>${new Date(x.d).toLocaleDateString()} · ${esc(x.type)} · ${esc(x.tee)}</span><span><b>${x.score}</b> (${x.score-PAR>=0?'+':''}${x.score-PAR})</span></div>`).join(''):'<p class="note" style="margin:0">Finish 18 holes, at home or on the course, and the round is saved here with your putts, fairways and greens.</p>'}</div>`}
+function meView(){const m=st.me;return `<div class="card"><h3>Member account</h3><form id="meF"><div class="field"><label for="mN" class="lbl">Name</label><input id="mN" value="${esc(m.name)}" autocomplete="name" placeholder="Your name"></div>
+ <div class="field"><label for="mM" class="lbl">Member number</label><input id="mM" value="${esc(m.num)}" inputmode="numeric" placeholder="From the club office"></div>
+ <div class="field"><label for="mH" class="lbl">Handicap index</label><input id="mH" type="number" step=".1" min="0" max="54" value="${esc(m.hcp)}"></div>
+ <div class="field"><label for="mT" class="lbl">Usual tees</label><select id="mT">${BB.TEES.map((t,i)=>`<option value="${i}" ${i==st.tee?'selected':''}>${t} · ${H.reduce((s,h)=>s+h.y[i],0)} yds</option>`).join('')}</select></div>
+ <button class="btn g" type="submit">Save profile</button></form>
+ <p class="sample" style="margin:10px 0 0">In this demo your profile, bag and rounds stay on this device. The club app signs members in with their member number and syncs to the club's own account.</p></div>
+ <div class="card"><h3>What the club app adds</h3><p class="note" style="margin:0">Real GPS from the phone, Apple Watch distances, live weather for the course, handicap posting, tee times, tournament leaderboards, push alerts from the pro shop and the 19th Hole.</p></div>`}
+
+/* ---------- events ---------- */
+$('#rail').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.c){st.club=t.dataset.c;st.eff=1;rail();setAimVisual();return}
+ if(t.id==='swing')return swing();if(t.id==='reset')return think();if(t.id==='puttB')return doPutt();
+ if(t.id==='mark')return markShot();if(t.id==='hole')return liveHoleOut();
+ if(t.dataset.pre){const f=PRESETS[t.dataset.pre];st.bag=st.bag.map((c,i)=>[c[0],Math.round(BB.DEFAULT_BAG[i][1]*f),c[2]]);LS.set('bag',st.bag);rail();think();return}
+ if(t.id==='newRound'){if(st.round.scores.some(x=>x!=null))saveRound();else{st.round.scores=Array(NH).fill(null)}rail();}});
+$('#rail').addEventListener('input',e=>{const t=e.target;
+ if(t.id==='eff'){st.eff=+t.value/100;$('#effO').textContent=t.value+'%';setAimVisual()}
+ if(t.id==='aim'){st.aim=+t.value;$('#aimO').textContent=aimLbl(st.aim);setAimVisual()}
+ if(t.id==='pace')$('#paceO').textContent=t.value+'%';if(t.id==='paim')$('#paimO').textContent=t.value+' in';
+ if(t.id==='lputts'){st.live.putts=+t.value;$('#lputtsO').textContent=t.value}
+ if(t.dataset.cd){st.bag[+t.dataset.cd][1]=Math.max(0,Math.min(350,+t.value||0));LS.set('bag',st.bag)}
+ if(t.dataset.in){st.bag[+t.dataset.in][2]=t.checked?1:0;LS.set('bag',st.bag);rail()}});
+$('#rail').addEventListener('change',e=>{if(e.target.dataset.cd){rail();think()}});
+$('#rail').addEventListener('submit',e=>{e.preventDefault();st.me={name:$('#mN').value.trim(),num:$('#mM').value.trim(),hcp:Math.max(0,Math.min(54,+$('#mH').value||0)),tee:+$('#mT').value};st.tee=st.me.tee;LS.set('me',st.me);toast('Profile saved');loadHole(st.hole);st.mode='me';rail()});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.m;$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#hud').classList.toggle('hide',['bag','card','me'].includes(st.mode)&&innerWidth<760);
+ if(st.mode==='live'){st.live.pos=st.live.pos||st.ball;camOver()}else if(st.mode==='play')camBehind(st.ball,pin(),30,14);
+ placeBall();think();}));
+$('#prev').onclick=()=>loadHole(st.hole-1);$('#next').onclick=()=>loadHole(st.hole+1);
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')loadHole(st.hole+1);if(e.key==='ArrowLeft')loadHole(st.hole-1);if(e.key===' '&&st.mode==='play'&&st.advice&&st.advice.type==='full'){e.preventDefault();swing()}});
+$('#cond').onclick=()=>$('#condbox').classList.toggle('hide');
+function condUI(){const c=st.cond;$('#wtxt').textContent=`${c.wind.mph} mph`;$('#ttxt').textContent=`${c.temp}°F · from ${c.wind.from}° ${c.firm?'· firm':''}`;
+ // arrow shows where the wind blows TO, relative to the hole direction (up = toward the green)
+ $('#warrow').setAttribute('transform',`rotate(${(c.wind.from+180)%360})`);}
+['wmph','wdir','tmp'].forEach(id=>$('#'+id).addEventListener('input',e=>{const v=+e.target.value;if(id==='wmph'){st.cond.wind.mph=v;$('#wmphO').textContent=v}if(id==='wdir'){st.cond.wind.from=v;$('#wdirO').textContent=v+'°'}if(id==='tmp'){st.cond.temp=v;$('#tmpO').textContent=v+'°'}condUI();clearTimeout(condUI.t);condUI.t=setTimeout(think,180)}));
+$('#firm').onchange=e=>{st.cond.firm=e.target.checked;condUI();think()};
+
+/* ---------- loop ---------- */
+let t=0;function render(){}
+function loop(now){t=now/1000;camNow.p.lerp(camGoal.p,.06);camNow.t.lerp(camGoal.t,.06);cam.position.copy(camNow.p);cam.lookAt(camNow.t);
+ if(holeGrp&&holeGrp.userData.flag){holeGrp.userData.flag.rotation.y=Math.sin(t*2.3)*.25}
+ ring.material.opacity=.55+Math.sin(t*3)*.3;R.render(scene,cam);requestAnimationFrame(loop)}
+const hm=/^#hole-(\d+)$/.exec(location.hash);if(hm){const k=H.findIndex(h=>h.n===+hm[1]);if(k>=0)st.hole=k}
+addEventListener('hashchange',()=>{const m=/^#hole-(\d+)$/.exec(location.hash);if(m){const k=H.findIndex(h=>h.n===+m[1]);if(k>=0)loadHole(k)}});
+window.__sc={st,swing,loadHole,think,markShot};
+condUI();loadHole(st.hole);camNow.p.copy(camGoal.p).add(new THREE.Vector3(0,120,60));requestAnimationFrame(loop);
+setTimeout(()=>{$('#loader').style.opacity=0;setTimeout(()=>$('#loader').remove(),500)},350);
+if(!st.me.name)setTimeout(()=>toast('Welcome to SkyCaddy. Set up your bag and member profile any time.'),900);
+}
+</script>
+</body></html>
